@@ -84,7 +84,7 @@ di/                            # Hilt モジュール(AppModule)
 
 ### 5.1 AgentService
 - `LifecycleService` を継承したフォアグラウンドサービス。接続・状態機械・音声・カメラを保持する
-- フォアグラウンドサービスタイプ: `microphone` と `camera`。THINKLET は Android 8.1(API 27)なのでサービスタイプの制約(Android 10 / 14 以降)は端末では効かないが、`targetSdk` が 36 のため、マニフェストの宣言(`foregroundServiceType`、対応する権限)は必要
+- フォアグラウンドサービスタイプ: `microphone` と `camera`。THINKLET の OS は Fairy OS(AOSP ベース。Android 8.1 相当、API 27)なのでサービスタイプの制約(Android 10 / 14 以降)は端末では効かないが、`targetSdk` が 36 のため、マニフェストの宣言(`foregroundServiceType`、対応する権限)は必要
 - Android 8.0 以降では、フォアグラウンドサービスの通知に **`NotificationChannel`** が必要(通知は装着者に見えないが必須)
 - 通知には現在の状態(待機/会話中/切断)を出すが、**装着者には見えない**ので、状態の通知手段としては頼らない(§8)
 - サービスが動いているあいだ、Wi-Fi の高性能ロックと CPU の部分ウェイクロックを保持する(`PowerLocks`)。待機中の `keepalive ping timeout` による切断への対策。バッテリーを消費するので、終了で必ず手放す
@@ -163,7 +163,7 @@ interface AgentTool {
 - **待機中(会話していない状態)でも `tool_call` を受けて実行する。** `AgentService` は、会話の有無と無関係に、接続中は `tool_call` を処理する。
 - `origin` が付いた `tool_call`(他のデバイスからの操作)では、**原則として効果音も音声も鳴らさない**(近くのデバイスのマイクに混入しないため)。確認は、デモ表示のツールログに出す。
 - **例外: カメラを使うツール(`start_recording` / `stop_recording` / `take_photo`)は、他のデバイスからの操作でも、短い通知音を鳴らし、カメラ LED を点灯する。** 首に掛けたカメラが、装着者に気づかれずに録画を始めないようにするため。音声(TTS)は使わず、通知音だけにする(混入を最小にする)。
-- 録画の開始は、待機中はカメラの使用を伴う。THINKLET は Android 8.1 なので、Android 10 以降の「バックグラウンドからのカメラ起動の制約」は効かない。カメラの排他(他のアプリや OS が使っているとき)には、制限がある(§10)。
+- 録画の開始は、待機中はカメラの使用を伴う。THINKLET は Android 8.1 相当なので、Android 10 以降の「バックグラウンドからのカメラ起動の制約」は効かない。カメラの排他(他のアプリや OS が使っているとき)には、制限がある(§10)。
 - `conversation.ended`(`reason: preempted`)を受けたら、通常の終了と同様に、マイクとカメラを止めて待機状態へ戻る。
 
 ### 5.8 アプリ起動
@@ -175,7 +175,7 @@ interface AgentTool {
 - `INTERNET`、`RECORD_AUDIO`、`CAMERA`
 - `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_MICROPHONE`、`FOREGROUND_SERVICE_CAMERA`
 - `WAKE_LOCK`(`PowerLocks` が、サービスの動作中に Wi-Fi と CPU のスリープを止めるため)
-- `POST_NOTIFICATIONS`(Android 13 / API 33 で追加された権限。**THINKLET(Android 8.1)では不要**。`targetSdk` 36 のためマニフェストには宣言するが、`pm grant` の対象にしない)
+- `POST_NOTIFICATIONS`(Android 13 / API 33 で追加された権限。**THINKLET(Android 8.1 相当)では不要**。`targetSdk` 36 のためマニフェストには宣言するが、`pm grant` の対象にしない)
 - `MODIFY_AUDIO_SETTINGS`(音量操作)
 - ローカル開発では cleartext の `ws://` を許可する(`networkSecurityConfig` で開発ビルドのみ)
 
@@ -185,7 +185,7 @@ interface AgentTool {
 adb shell pm grant ai.fd.thinklet.app.agent android.permission.RECORD_AUDIO
 adb shell pm grant ai.fd.thinklet.app.agent android.permission.CAMERA
 ```
-- Android 8.1 では、`POST_NOTIFICATIONS` は存在しない権限なので、`pm grant` するとエラーになる。付与しない。
+- Android 8.1 相当では、`POST_NOTIFICATIONS` は存在しない権限なので、`pm grant` するとエラーになる。付与しない。
 - scrcpy で画面を出している開発中は、ダイアログを操作してもよい。
 
 ## 7. 設定

@@ -7,7 +7,7 @@ English | [日本語](README.md)
 ## Features
 
 - Speech-to-speech conversation with the Gemini Live API (barge-in, Opus, half-duplex for small devices).
-- Two kinds of clients on one server and one protocol: THINKLET (Android, full duplex, video) and ESP32 (AtomS3R Cam + Atomic Echo Base, Opus, half duplex, audio and video).
+- Two kinds of clients on one server and one protocol: THINKLET (Android 8.1 equivalent, full duplex, video) and ESP32 (AtomS3R Cam + Atomic Echo Base, Opus, half duplex, audio and video).
 - Tool calls (`tool_call` / `tool_result`), snapshots the model can look at, and low-fps video for context.
 - **Cross-device control**: an agent on one device can call tools on another device in the same group. The server manages permissions, online state, and "one conversation at a time per group" (`exclusive_policy`).
 - **Preview page** (`/preview`): see the latest video frames of devices in conversation in a browser. Enabled only when `PREVIEW_TOKEN` is set.
@@ -23,7 +23,7 @@ This repository (`thinklet.agent`) holds the server, two clients, and the protoc
 |---|---|
 | `server/` (this directory) | The server |
 | [`protocol/`](../protocol/) | **The canonical protocol definition** (shared by all three) |
-| [`thinklet/`](../thinklet/) | THINKLET (Android) client app |
+| [`thinklet/`](../thinklet/) | THINKLET (Android 8.1 equivalent) client app |
 | [`esp32/`](../esp32/) | ESP32 firmware (AtomS3R Cam + Atomic Echo Base) |
 
 The WebSocket protocol is specified in [`docs/01-protocol.md`](../docs/01-protocol.md) (Japanese), with JSON Schemas and golden JSON examples (protocol revision `protocol/PROTOCOL_REVISION`). When you change the protocol, update the three implementations and their tests together in a single PR (see [`protocol/README.md`](../protocol/README.md)).

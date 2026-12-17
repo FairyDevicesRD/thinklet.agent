@@ -20,8 +20,7 @@ object ImageSizing {
     }
 
     /**
-     * 送る JPEG の長辺の上限。`hello.ack.video` の上限と `camera.max_edge` の小さい方(`docs/01-protocol.md`
-     * §3.2)。
+     * 送る JPEG の長辺の上限。`hello.ack.video` の上限と `camera.max_edge` の小さい方(`docs/01-protocol.md` §3.2)。
      */
     fun limit(serverMaxEdge: Int, cameraMaxEdge: Int): Int = minOf(serverMaxEdge, cameraMaxEdge)
 }

@@ -42,8 +42,8 @@ sealed interface ConnectionEvent {
 }
 
 /**
- * サーバーとの WebSocket(常時接続)。切れたら、指数バックオフで再接続する(`docs/01-protocol.md` §1)。 接続のたびに、最初に `hello`
- * を送る。送信は OkHttp の1本のキューに直列化される(順序が保たれる)。 ログに、音声・映像の内容は出さない。
+ * サーバーとの WebSocket(常時接続)。切れたら、指数バックオフで再接続する(`docs/01-protocol.md` §1)。 接続のたびに、最初に `hello` を送る。送信は
+ * OkHttp の1本のキューに直列化される(順序が保たれる)。 ログに、音声・映像の内容は出さない。
  */
 class AgentWebSocketClient(
     private val okHttpClient: OkHttpClient,

@@ -3,7 +3,7 @@
 English | [日本語](README.md)
 
 **Client firmware for a voice and vision AI conversation agent on the M5Stack AtomS3R Cam + Atomic Echo Base** (ESP-IDF v5.5.3, C++).
-Press a button and talk: the device converses in Japanese with Gemini Live through [`server/`](../server/). During a conversation it streams camera frames to the server, so you can ask about what it sees ("What do you see?"). It uses the same server and protocol as THINKLET (a screenless, neck-worn Android device) and supports **cross-device control** (an agent on another device can operate this one, e.g. change its volume or take a photo).
+Press a button and talk: the device converses in Japanese with Gemini Live through [`server/`](../server/). During a conversation it streams camera frames to the server, so you can ask about what it sees ("What do you see?"). It uses the same server and protocol as THINKLET (a screenless, neck-worn device running an AOSP-based Fairy OS, Android-app compatible, Android 8.1 equivalent) and supports **cross-device control** (an agent on another device can operate this one, e.g. change its volume or take a photo).
 
 - **No screen.** State is signalled by sounds.
 - Half duplex: the microphone is muted while the agent speaks. A single press interrupts the agent.
@@ -47,7 +47,7 @@ Connect the button signal between **GPIO2** and **GND** on the HY2.0 port of the
 ## Architecture
 
 ```text
-   THINKLET (Android)          AtomS3R Cam + Echo Base (esp32/)
+   THINKLET (Android 8.1 equivalent)          AtomS3R Cam + Echo Base (esp32/)
    thinklet/                          esp32/
           │  WebSocket (JSON + Opus)        │  WebSocket (JSON + Opus 24kHz + JPEG)
           └──────────────┬──────────────────┘
@@ -60,7 +60,7 @@ The three programs in this repository (`thinklet.agent`):
 | Directory | Role |
 | --- | --- |
 | `esp32/` (this firmware) | Firmware for ESP32 (AtomS3R Cam + Echo Base) |
-| [`thinklet/`](../thinklet/) | THINKLET (Android) client app |
+| [`thinklet/`](../thinklet/) | THINKLET (Android 8.1 equivalent) client app |
 | [`server/`](../server/) | Relay server (Gemini Live, tool bridging, cross-device control) |
 | [`protocol/`](../protocol/) | The canonical protocol definition shared by all three |
 

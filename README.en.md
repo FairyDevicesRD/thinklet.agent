@@ -10,7 +10,7 @@ This repository holds three programs and the protocol they share.
 | Directory | What it is | Stack |
 | --- | --- | --- |
 | [`server/`](server/) | Conversation server (relays to Gemini Live, manages cross-device control, includes a mock server) | Python, FastAPI, uv |
-| [`thinklet/`](thinklet/) | Client app for THINKLET (a screenless, neck-worn Android device) | Kotlin, Jetpack Compose, Hilt |
+| [`thinklet/`](thinklet/) | Client app for THINKLET (a screenless, neck-worn device running an AOSP-based Fairy OS, Android-app compatible, Android 8.1 equivalent) | Kotlin, Jetpack Compose, Hilt |
 | [`esp32/`](esp32/) | Client firmware for ESP32-S3 (M5Stack AtomS3R Cam + Atomic Echo Base) | ESP-IDF, C++ |
 | [`protocol/`](protocol/) | JSON Schemas and golden JSON for the WebSocket protocol between them (the spec itself is [`docs/01-protocol.md`](docs/01-protocol.md), the single source of truth) | JSON |
 
