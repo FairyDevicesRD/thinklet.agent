@@ -67,7 +67,7 @@ bool WifiManager::Start(const std::string& ssid, const std::string& password) {
   ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
   ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
   ESP_ERROR_CHECK(esp_wifi_start());
-  ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));  // R23: 待機中の接続維持と tool_call の遅延のため
+  ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));  // 待機中の接続維持と tool_call の遅延のため
   return true;
 }
 

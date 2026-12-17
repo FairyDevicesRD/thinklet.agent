@@ -1,4 +1,4 @@
-"""先勝ち(exclusive_policy: first)の排他制御(protocol/01-protocol.md §7.3)。
+"""先勝ち(exclusive_policy: first)の排他制御(docs/01-protocol.md §7.3)。
 
 会話の登録は `Session.conversation` の有無だけで決まる。どの終了経路でも、グループが締め出されない
 ことを確認する。

@@ -103,7 +103,7 @@ class Application : private DeviceControl {
   Deadline start_deadline_;
   ReconnectBackoff reconnect_backoff_;
   Deadline
-      health_deadline_;  // 一定間隔で、メモリと接続の状況をログに出す(長時間の安定性の確認。R23)
+      health_deadline_;  // 一定間隔で、メモリと接続の状況をログに出す(長時間の安定性の確認)
   uint32_t disconnect_count_ = 0;
   uint32_t ws_generation_ = 0;
   bool ws_active_ = false;  // 接続を開始していて、まだ切断を処理していない

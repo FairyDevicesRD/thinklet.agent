@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""モックサーバー: Gemini なしで、プロトコル(protocol/01-protocol.md)どおりに応答する。
+"""モックサーバー: Gemini なしで、プロトコル(docs/01-protocol.md)どおりに応答する。
 
 THINKLET(thinklet/)と ESP32(esp32/)が、サーバーの本体の完成を待たずに、
 並行して開発できるようにするためのもの。**認証(ADC)も、Gemini も使わない。**

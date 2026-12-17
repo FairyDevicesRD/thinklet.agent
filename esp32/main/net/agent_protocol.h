@@ -4,7 +4,7 @@
 #ifndef MAIN_NET_AGENT_PROTOCOL_H_
 #define MAIN_NET_AGENT_PROTOCOL_H_
 
-// WebSocket の接続と、フレームの送受信(protocol/01-protocol.md §1、§2)。
+// WebSocket の接続と、フレームの送受信(docs/01-protocol.md §1、§2)。
 // 呼び出し側(Application)には、「接続する/切る」「テキストを送る」「音声を送る」「受信のコールバック」だけを見せる。
 // コールバックは、WebSocket のライブラリのタスクで呼ばれる。重い処理はせず、イベントで main
 // へ渡すこと。 自動再接続は無効にしている。再接続は、Application が自前のバックオフで Stop() →

@@ -210,7 +210,7 @@ class ProtocolMessagesTest {
 
     @Test
     fun `未知の error code も解析でき(前方互換)、状態機械が fatal かどうかで扱う`() {
-        // invalid/error-unknown-code.json は、スキーマ上は不正だが、クライアントは捨てずに受け取る(`protocol/01-protocol.md`
+        // invalid/error-unknown-code.json は、スキーマ上は不正だが、クライアントは捨てずに受け取る(`docs/01-protocol.md`
         // §3.2: fatal でなければログのみ)
         val unknown =
             ServerMessageParser.parse(golden("invalid", "error-unknown-code"))

@@ -4,7 +4,7 @@
 #ifndef MAIN_NET_WIFI_MANAGER_H_
 #define MAIN_NET_WIFI_MANAGER_H_
 
-// Wi-Fi(2.4GHz、STA)の接続。省電力は切る(R23)。切断されたら、自動で再接続を試みる。
+// Wi-Fi(2.4GHz、STA)の接続。省電力は切る。切断されたら、自動で再接続を試みる。
 
 #include <string>
 

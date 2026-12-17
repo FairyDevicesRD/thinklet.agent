@@ -12,7 +12,7 @@ private val noArguments: JsonObject = buildJsonObject {
 }
 
 /**
- * 高解像度の1枚を撮って、AI に見せる。JPEG を `0x04` で送った**後に**、`tool_result` を返す(`protocol/01-protocol.md` §5.3)。
+ * 高解像度の1枚を撮って、AI に見せる。JPEG を `0x04` で送った**後に**、`tool_result` を返す(`docs/01-protocol.md` §5.3)。
  * 会話中の映像の送信と一体なので、他のデバイスからは呼べない。
  */
 class TakeSnapshotTool(private val camera: CameraGateway, private val sender: SnapshotSender) :

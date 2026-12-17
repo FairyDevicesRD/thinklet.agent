@@ -1,4 +1,4 @@
-"""制御メッセージ(protocol/01-protocol.md §3、protocol/schemas/ と対応)。"""
+"""制御メッセージ(docs/01-protocol.md §3、protocol/schemas/ と対応)。"""
 
 from __future__ import annotations
 

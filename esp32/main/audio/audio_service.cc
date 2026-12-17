@@ -19,7 +19,7 @@ namespace {
 constexpr char kTag[] = "audio_service";
 
 constexpr uint32_t kGuardTimeMs =
-    200;  // 再生キューが空になってから、マイクを開くまで(R15。実機で調整する)
+    200;  // 再生キューが空になってから、マイクを開くまで(実機で調整する)
 constexpr uint32_t kPlaybackDrainMs = 60;  // I2S の DMA(6 x 240 サンプル)が空になるまで
 constexpr size_t kDownlinkQueueSeconds = 12;
 constexpr size_t kDownlinkSlots = kDownlinkQueueSeconds * 1000 / kOpusFrameMs;  // 10 秒分以上

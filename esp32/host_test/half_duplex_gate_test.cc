@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Fairy Devices
 // SPDX-License-Identifier: MIT
 
-// 半二重(protocol/01-protocol.md §3.3)のマイクの開閉。
+// 半二重(docs/01-protocol.md §3.3)のマイクの開閉。
 #include "app/half_duplex_gate.h"
 
 #include <gtest/gtest.h>

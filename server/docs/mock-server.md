@@ -1,6 +1,6 @@
 # モックサーバー
 
-`scripts/mock_server.py`。**Gemini も ADC も使わず**、`protocol/01-protocol.md` どおりに応答する。
+`scripts/mock_server.py`。**Gemini も ADC も使わず**、`docs/01-protocol.md` どおりに応答する。
 THINKLET(`thinklet/`)と ESP32(`esp32/`)が、サーバー本体の完成を待たずに開発できるようにするためのもの。
 実サーバーとは**別のコード**で、本体(`src/`)には依存しない。
 

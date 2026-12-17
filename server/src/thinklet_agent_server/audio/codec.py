@@ -1,6 +1,6 @@
 """Opus のエンコード/デコードと、下り音声のフレーム化。
 
-固定パラメータは protocol/01-protocol.md §6: 24kHz mono、application=AUDIO、24 kbps の固定
+固定パラメータは docs/01-protocol.md §6: 24kHz mono、application=AUDIO、24 kbps の固定
 (CBR)、complexity 2、DTX・FEC はオフ。libopus はシステムライブラリが必要(`opuslib-next`)。
 """
 

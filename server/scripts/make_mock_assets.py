@@ -5,7 +5,7 @@
   <name>.opus<20|40|60>.pkts Opus のパケット列(opus クライアント向け)。1パケット = [u16 長さ(ビッグエンディアン)][パケット]
   manifest.json              アセットの名前、テキスト、長さ
 
-Opus の設定は protocol/01-protocol.md §6 の固定パラメータに従う
+Opus の設定は docs/01-protocol.md §6 の固定パラメータに従う
 (24000 Hz、mono、application AUDIO、24 kbps 固定、フレーム長 20/40/60 ms)。
 
 モックサーバー(mock_server.py)は、ここで作ったアセットだけを使う。say / ffmpeg は、アセットを作り直すときだけ必要。

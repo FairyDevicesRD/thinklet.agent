@@ -15,7 +15,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 
-/** プロトコル(`protocol/01-protocol.md`)に反するメッセージを受けたときの例外。 */
+/** プロトコル(`docs/01-protocol.md`)に反するメッセージを受けたときの例外。 */
 class ProtocolException(message: String) : Exception(message)
 
 enum class Duplex(val wire: String) {
@@ -66,7 +66,7 @@ data class VideoLimits(
 /** `name`(呼び名)は、スキーマで任意。 */
 data class ToolOrigin(val deviceId: String, val name: String?)
 
-/** サーバー → クライアントのテキストメッセージ(`protocol/01-protocol.md` §3.2)。 */
+/** サーバー → クライアントのテキストメッセージ(`docs/01-protocol.md` §3.2)。 */
 sealed interface ServerMessage {
     data class HelloAck(
         val sessionId: String,
@@ -228,7 +228,7 @@ object ServerMessageParser {
         field(name) as? JsonObject ?: throw ProtocolException("field is not an object: $name")
 }
 
-/** クライアント → サーバーのテキストメッセージの組み立て(`protocol/01-protocol.md` §3.1)。 */
+/** クライアント → サーバーのテキストメッセージの組み立て(`docs/01-protocol.md` §3.1)。 */
 object ClientMessages {
     const val PROTOCOL_VERSION = 1
 
@@ -304,7 +304,7 @@ object ClientMessages {
             .toString()
 }
 
-/** バイナリフレーム(`protocol/01-protocol.md` §2)。先頭1バイトが種別。 */
+/** バイナリフレーム(`docs/01-protocol.md` §2)。先頭1バイトが種別。 */
 object BinaryFrames {
     private const val MIC_AUDIO: Byte = 0x01
     private const val AGENT_AUDIO: Byte = 0x02

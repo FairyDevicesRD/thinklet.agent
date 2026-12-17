@@ -9,7 +9,7 @@ Press the button on the neck-worn THINKLET and talk. Through [`server/`](../serv
 THINKLET has no screen, so the app tells the wearer what is happening with **sound cues, spoken prompts (in Japanese) and the camera LED**. If you connect the device over USB and mirror it with scrcpy, a **demo screen** shows the state, captions, the frame sent to the AI, and a tool log. It is meant for developers and demonstrations.
 
 - Package: `ai.fd.thinklet.app.agent`. Kotlin, Jetpack Compose, Hilt, minSdk 27 (THINKLET runs Android 8.1).
-- Communication: a persistent WebSocket connection to [`server/`](../server/). The specification is in [`protocol/01-protocol.md`](../protocol/01-protocol.md).
+- Communication: a persistent WebSocket connection to [`server/`](../server/). The specification is in [`docs/01-protocol.md`](../docs/01-protocol.md).
 - Status: the main features (connection, conversation, buttons, tools, camera, sound cues and spoken prompts, demo screen, configuration, cross-device control) are implemented and have been tested end to end on a real THINKLET with a real server.
 
 ## Features
@@ -94,7 +94,7 @@ scrcpy                                           # mirror the demo screen to you
 | Document                                                        | Contents                                                                                                                          |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [`docs/06-operations.md`](docs/06-operations.md) (Japanese)     | Operations notes: installation, permissions, configuration, retrieving recordings, switching networks, troubleshooting, checklist |
-| [`protocol/01-protocol.md`](../protocol/01-protocol.md) (Japanese) | WebSocket protocol specification (the canonical copy is the root `protocol/`)                                                     |
+| [`docs/01-protocol.md`](../docs/01-protocol.md) (Japanese) | WebSocket protocol specification (the canonical copy is the root `protocol/`)                                                     |
 
 Attributions for third-party software are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

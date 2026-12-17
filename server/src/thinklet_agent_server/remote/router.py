@@ -1,4 +1,4 @@
-"""RemoteToolRouter(protocol/01-protocol.md §7)。
+"""RemoteToolRouter(docs/01-protocol.md §7)。
 
 あるデバイスのエージェント(Gemini)が呼んだ `list_devices` / `call_device_tool` を処理する。
 エラーはクライアントには送らず、Gemini へのツール応答に含める(§7.2)。

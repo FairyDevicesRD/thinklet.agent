@@ -24,7 +24,7 @@ data class DemoState(
 ) {
     /**
      * 字幕。`text` は、そのターンの先頭からの累積なので、**受信するたびに、表示を置き換える**(追記しない)。 新しい `turn_id`
-     * が来たら、前のターンの表示を消して切り替える。古い `turn_id` の遅れた字幕は、無視する (`protocol/01-protocol.md` §3.2)。
+     * が来たら、前のターンの表示を消して切り替える。古い `turn_id` の遅れた字幕は、無視する (`docs/01-protocol.md` §3.2)。
      */
     fun withTranscript(turnId: Int, role: SpeakerRole, text: String): DemoState {
         if (turnId < this.turnId) return this

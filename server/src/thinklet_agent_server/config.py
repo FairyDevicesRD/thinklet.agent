@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# プロトコルが決める値(protocol/01-protocol.md)。サーバー側の既定として hello.ack に載せる。
+# プロトコルが決める値(docs/01-protocol.md)。サーバー側の既定として hello.ack に載せる。
 PROTOCOL_VERSION = "1"
 TOOL_TIMEOUT_MS = 15_000
 CONVERSATION_IDLE_TIMEOUT_MS = 120_000

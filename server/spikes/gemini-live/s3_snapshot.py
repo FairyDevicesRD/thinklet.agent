@@ -5,7 +5,7 @@
 クライアントは新しい画像 NEW(赤い円)を渡してから tool response を返す。
 モデルの答えが「赤い円」なら、スナップショットが反映されている。「緑の三角形」なら、古いフレームを見ている。
 
-確認すること(スナップショット。protocol/01-protocol.md §5.3):
+確認すること(スナップショット。docs/01-protocol.md §5.3):
 - mode=stream_only: ストリームだけで「いま見えているものは?」に答えられるか(基準)
 - mode=realtime: 新画像を send_realtime_input(video=...) で送ってから tool response
 - mode=client_content: 新画像を send_client_content(画像パート)で送ってから tool response

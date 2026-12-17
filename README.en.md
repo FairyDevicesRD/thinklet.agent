@@ -12,7 +12,7 @@ This repository holds three programs and the protocol they share.
 | [`server/`](server/) | Conversation server (relays to Gemini Live, manages cross-device control, includes a mock server) | Python, FastAPI, uv |
 | [`thinklet/`](thinklet/) | Client app for THINKLET (a screenless, neck-worn Android device) | Kotlin, Jetpack Compose, Hilt |
 | [`esp32/`](esp32/) | Client firmware for ESP32-S3 (M5Stack AtomS3R Cam + Atomic Echo Base) | ESP-IDF, C++ |
-| [`protocol/`](protocol/) | The WebSocket protocol between them: spec, JSON Schemas, golden JSON (single source of truth) | Markdown, JSON |
+| [`protocol/`](protocol/) | JSON Schemas and golden JSON for the WebSocket protocol between them (the spec itself is [`docs/01-protocol.md`](docs/01-protocol.md), the single source of truth) | JSON |
 
 ```mermaid
 flowchart LR
@@ -28,6 +28,10 @@ flowchart LR
 3. **ESP32** (optional): see [`esp32/README.en.md`](esp32/README.en.md).
 
 Each README lists requirements, configuration and tests.
+
+## Documentation
+
+Design notes, risks and measurements, and dated experiment records are in [`docs/`](docs/README.md) (Japanese).
 
 ## Changing the protocol
 

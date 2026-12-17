@@ -12,7 +12,7 @@
 | [`server/`](server/) | 対話サーバー(Gemini Live との仲立ち、デバイス間操作の管理、モックサーバー) | Python、FastAPI、uv |
 | [`thinklet/`](thinklet/) | THINKLET(画面のない首掛けの Android 端末)のクライアントアプリ | Kotlin、Jetpack Compose、Hilt |
 | [`esp32/`](esp32/) | ESP32-S3(M5Stack AtomS3R Cam + Atomic Echo Base)のクライアントファームウェア | ESP-IDF、C++ |
-| [`protocol/`](protocol/) | 3 つの間の WebSocket プロトコルの仕様、JSON Schema、golden JSON(正本は 1 つ) | Markdown、JSON |
+| [`protocol/`](protocol/) | 3 つの間の WebSocket プロトコルの JSON Schema と golden JSON(仕様の正本は [`docs/01-protocol.md`](docs/01-protocol.md)) | JSON |
 
 ```mermaid
 flowchart LR
@@ -28,6 +28,10 @@ flowchart LR
 3. **ESP32**(任意): [`esp32/README.md`](esp32/README.md) の「ビルドと書き込み」。
 
 各ディレクトリの README に、必要なもの、設定、テストが書いてある。
+
+## ドキュメント
+
+設計、リスクと実測、実測の記録は [`docs/`](docs/README.md)。
 
 ## プロトコルを変えるとき
 

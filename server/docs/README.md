@@ -1,6 +1,6 @@
 # docs/
 
-公開している文書は次のとおり。プロトコルの仕様は、[`../protocol/`](../protocol/) にある。
+公開している文書は次のとおり。プロトコルの仕様は、[`../../docs/01-protocol.md`](../../docs/01-protocol.md) にある(JSON Schema と golden JSON は [`../../protocol/`](../../protocol/))。
 
 | ファイル | 内容 |
 |---|---|

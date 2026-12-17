@@ -57,7 +57,7 @@ flowchart LR
 | [`thinklet/`](../thinklet/) | THINKLET(Android)のクライアントアプリ |
 | [`esp32/`](../esp32/) | ESP32(AtomS3R Cam + Atomic Echo Base)のファームウェア |
 
-- **プロトコル**(WebSocket。テキストの JSON と、種別つきのバイナリフレーム)の正本は、ルートの [`protocol/`](../protocol/01-protocol.md)(JSON Schema と、検証用の golden JSON つき)。リビジョンは `protocol/PROTOCOL_REVISION`(現在 1.0-rev4)。変更するときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
+- **プロトコル**(WebSocket。テキストの JSON と、種別つきのバイナリフレーム)の正本は、ルートの [`docs/01-protocol.md`](../docs/01-protocol.md)(JSON Schema と、検証用の golden JSON は、[`protocol/`](../protocol/))。リビジョンは `protocol/PROTOCOL_REVISION`(現在 1.0-rev4)。変更するときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
 - クライアントは `Device-Id` と `Authorization: Bearer <token>` で接続し、`hello` で自分の能力(音声の形式、映像、ツール)を宣言する。サーバーは、その宣言に合わせて動く。
 - サーバーと ESP32 は、**同時に更新する**(rev4 の `image` ツールは、古いサーバーでは正しく扱われない)。
 
@@ -106,7 +106,7 @@ uv run uvicorn thinklet_agent_server.main:app --host 0.0.0.0 --port 8081
 | `PHOTO_DIR` | image ツール(`take_photo`)の写真の保存先。相対なら、`server/` から | `photos/` |
 | `TOOL_TIMEOUT_MS` / `CONVERSATION_IDLE_TIMEOUT_MS` | ツールの応答待ち / 無操作で会話を終えるまで | 15000 / 120000 |
 
-**デバイスの設定**(`config/devices.yaml`。サンプルは [`config/devices.example.yaml`](config/devices.example.yaml)): デバイスごとに `id`(`Device-Id`)、`token`、呼び名(`name` / `aliases`)、`group`、`persona`(エージェントの人格)、`video`(映像の設定)を書く。グループには、同時に会話できるのを1台に制限する `exclusive_conversation` と、その方針 `exclusive_policy`(`first`: 先に会話している方を優先し、後からは断る。`latest`: 後から始めた方を優先)を指定できる。詳しくは、サンプルのコメントと、[`protocol/01-protocol.md`](protocol/01-protocol.md) の §7.3。
+**デバイスの設定**(`config/devices.yaml`。サンプルは [`config/devices.example.yaml`](config/devices.example.yaml)): デバイスごとに `id`(`Device-Id`)、`token`、呼び名(`name` / `aliases`)、`group`、`persona`(エージェントの人格)、`video`(映像の設定)を書く。グループには、同時に会話できるのを1台に制限する `exclusive_conversation` と、その方針 `exclusive_policy`(`first`: 先に会話している方を優先し、後からは断る。`latest`: 後から始めた方を優先)を指定できる。詳しくは、サンプルのコメントと、[`docs/01-protocol.md`](../docs/01-protocol.md) の §7.3。
 実 Gemini での通し確認: `uv run python scripts/demo_check.py --mode live`(ADC が必要。macOS の `say` で発話を作る)。
 
 **Wi-Fi が使えないとき**: 使える Wi-Fi がないときは、スマホのテザリングに、Mac(サーバー)、THINKLET、ESP32(2.4GHz)の3台をつなぐ。IP が変わるので、クライアントの接続先を書き換える。サーバーは `0.0.0.0` で待ち受けているので、再起動は要らない。手順と所要時間は、[運用手順書の §8](docs/runbook.md) を参照。起動・停止・ログの見方・トラブル対処・運用前のチェックリストも、同じ文書にある。
@@ -153,7 +153,7 @@ uv run python scripts/test_client.py --wav in.wav --out response.wav --url ws://
 
 | 文書 | 内容 |
 |---|---|
-| [`protocol/01-protocol.md`](../protocol/01-protocol.md) | **プロトコルの仕様**(接続、フレーム、メッセージ、`state` の規則、デバイス間操作) |
+| [`docs/01-protocol.md`](../docs/01-protocol.md) | **プロトコルの仕様**(接続、フレーム、メッセージ、`state` の規則、デバイス間操作) |
 | [`spikes/gemini-live/README.md`](spikes/gemini-live/README.md) | Gemini Live の挙動を実測した検証コードと、その結果の要点 |
 | [`docs/runbook.md`](docs/runbook.md) | 運用手順(起動、ログ、トラブル対処、チェックリスト、テザリングへの切り替え) |
 | [`docs/mock-server.md`](docs/mock-server.md) | モックサーバー |

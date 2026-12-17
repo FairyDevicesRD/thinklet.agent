@@ -13,7 +13,7 @@ interface AgentTool {
     val name: String
     val description: String
 
-    /** 他のデバイスのエージェントから呼べるか(`protocol/01-protocol.md` §7。`hello.tools[].remote`)。 */
+    /** 他のデバイスのエージェントから呼べるか(`docs/01-protocol.md` §7。`hello.tools[].remote`)。 */
     val remote: Boolean
 
     /**

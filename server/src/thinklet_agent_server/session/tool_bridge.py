@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-SNAPSHOT_TOOL = "take_snapshot"  # protocol/01-protocol.md §5.3
+SNAPSHOT_TOOL = "take_snapshot"  # docs/01-protocol.md §5.3
 # 期限切れ・取り消しの後、遅れた 0x04 を次の呼び出しと取り違えないよう、次の image ツールの
 # 呼び出しを(その宛先の tool_result が届くまで、最長)この秒数だけ待たせる(§5.3 の image ツール)
 IMAGE_SETTLE_GRACE_S = 3.0

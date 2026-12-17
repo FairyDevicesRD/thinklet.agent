@@ -1,4 +1,4 @@
-"""`state` と `transcript` の送出規則(protocol/01-protocol.md §3.4)。
+"""`state` と `transcript` の送出規則(docs/01-protocol.md §3.4)。
 
 Live API からの通知(`LiveEvents`)を受けて、クライアントへ `state` / `transcript` / `0x02` を送る。
 Gemini Live の実測の挙動に従う(`spikes/gemini-live/`):

@@ -53,7 +53,7 @@ object AppModule {
     /** カメラが出せる JPEG の長辺の上限としてサーバーに宣言する値(`hello.capabilities.camera.max_edge`)。 */
     private const val CAMERA_MAX_EDGE = VideoSettings.CAMERA_MAX_EDGE
 
-    /** クライアントからの WebSocket ping の間隔(サーバーの ping は 20 秒間隔。`protocol/01-protocol.md` §1)。 */
+    /** クライアントからの WebSocket ping の間隔(サーバーの ping は 20 秒間隔。`docs/01-protocol.md` §1)。 */
     private const val PING_INTERVAL_SECONDS = 20L
 
     @Provides @Singleton fun videoSettings(): VideoSettings = VideoSettings()

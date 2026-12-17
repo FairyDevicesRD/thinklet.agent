@@ -78,7 +78,7 @@ Grove LED Button(Red)を Grove ケーブルでつなぐと、ボタンの信号�
 | [`server/`](../server/) | 中継サーバー。Gemini Live との接続、ツールの橋渡し、デバイス間操作 |
 | [`protocol/`](../protocol/) | プロトコルの正本(3 つが共有する) |
 
-プロトコルの仕様は [`protocol/01-protocol.md`](../protocol/01-protocol.md)。`protocol/examples/` の JSON は、host テストで使う。プロトコルを変えるときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
+プロトコルの仕様は [`docs/01-protocol.md`](../docs/01-protocol.md)。`protocol/examples/` の JSON は、host テストで使う。プロトコルを変えるときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
 
 ### 設計の要点
 
@@ -159,7 +159,7 @@ scripts/host_test.sh      # ESP-IDF 不要(初回のみ、GoogleTest と cJSON �
 | ファイル                  | 内容                                                 |
 | ------------------------- | ---------------------------------------------------- |
 | `docs/demo-runbook.md`    | 書き込み、設定、動作確認、トラブル対応               |
-| [`../protocol/01-protocol.md`](../protocol/01-protocol.md) | WebSocket プロトコル(ルートの `protocol/` が正本) |
+| [`../docs/01-protocol.md`](../docs/01-protocol.md) | WebSocket プロトコル(ルートの `protocol/` が正本) |
 | `THIRD_PARTY_NOTICES.md`  | 使っている OSS、流用したコードの帰属                 |
 
 関連: [`server/`](../server/)(サーバー)、[`thinklet/`](../thinklet/)(THINKLET アプリ)、全体の説明は [ルートの README](../README.md)。

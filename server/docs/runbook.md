@@ -1,7 +1,7 @@
 # 運用手順書(サーバー)
 
 実機での動作確認や運用で、サーバー(`server/`)を動かす人のための手順。**資格情報(トークン、ADC)と実際の IP は、この文書に書かない**(例は `<IP>`、`192.168.x.x`)。
-プロトコルは `protocol/01-protocol.md`、モックサーバーは `docs/mock-server.md`。
+プロトコルは `docs/01-protocol.md`、モックサーバーは `docs/mock-server.md`。
 
 ## 1. 構成とポート
 
@@ -90,7 +90,7 @@ Gemini の声は、環境変数 **`GEMINI_LIVE_VOICE`**(`.env`)で選ぶ(Gemini 
 
 - 停止: 起動したターミナルで Ctrl+C。バックグラウンドなら `pkill -f "uvicorn thinklet_agent_server.main:app"`(モックは `pkill -f "mock_server.py"`)。
 - **再起動の前に、ログを退避する**(`cp server.log server.$(date +%H%M).log`。リダイレクトの `>` は、ファイルを上書きして、通しの記録が消える。追記なら `>>`)。
-- **再起動の断は約5秒**。クライアントは、切断を検知して**指数バックオフ(1秒 → 最大10秒)で自動再接続**する(`protocol/01-protocol.md` §1)。THINKLET と ESP32 は、再起動後、数秒〜10秒ほどで `sessions` が戻る。
+- **再起動の断は約5秒**。クライアントは、切断を検知して**指数バックオフ(1秒 → 最大10秒)で自動再接続**する(`docs/01-protocol.md` §1)。THINKLET と ESP32 は、再起動後、数秒〜10秒ほどで `sessions` が戻る。
 - **会話中に再起動すると、その会話は切れる**(`conversation.ended` は届かず、接続が切れる)。クライアントは Standby に戻って再接続する。再起動は、会話していないときに行う。
 - コードを更新して再起動するときは、接続しているクライアントの使い手に、事前に知らせる。
 - ESP32 を書き込み・リセットしたあと、古い接続はクローズなしで消える。サーバーは、同じ Device-Id の新しい接続を、古い接続の後始末を待たずに受け付ける(`hello.ack` は数十 ms で返る)。
@@ -231,4 +231,4 @@ curl -s http://<IP>:8081/healthz        # 別の機器(スマホのブラウザ�
 ## 9. 関連文書
 
 - `docs/mock-server.md` — モックサーバー
-- `protocol/01-protocol.md` — プロトコルの仕様(再接続、中断、デバイス間操作を含む)
+- `docs/01-protocol.md` — プロトコルの仕様(再接続、中断、デバイス間操作を含む)

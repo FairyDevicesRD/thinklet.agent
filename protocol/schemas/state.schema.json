@@ -13,7 +13,7 @@
         "thinking",
         "speaking"
       ],
-      "description": "Standby に対応する state は定義しない(01-protocol.md §3.2)"
+      "description": "Standby に対応する state は定義しない(docs/01-protocol.md §3.2)"
     }
   },
   "required": [

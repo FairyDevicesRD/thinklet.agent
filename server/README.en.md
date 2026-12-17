@@ -26,7 +26,7 @@ This repository (`thinklet.agent`) holds the server, two clients, and the protoc
 | [`thinklet/`](../thinklet/) | THINKLET (Android) client app |
 | [`esp32/`](../esp32/) | ESP32 firmware (AtomS3R Cam + Atomic Echo Base) |
 
-The WebSocket protocol is specified in [`protocol/01-protocol.md`](../protocol/01-protocol.md) (Japanese), with JSON Schemas and golden JSON examples (protocol revision `protocol/PROTOCOL_REVISION`). When you change the protocol, update the three implementations and their tests together in a single PR (see [`protocol/README.md`](../protocol/README.md)).
+The WebSocket protocol is specified in [`docs/01-protocol.md`](../docs/01-protocol.md) (Japanese), with JSON Schemas and golden JSON examples (protocol revision `protocol/PROTOCOL_REVISION`). When you change the protocol, update the three implementations and their tests together in a single PR (see [`protocol/README.md`](../protocol/README.md)).
 
 ## Quick start
 

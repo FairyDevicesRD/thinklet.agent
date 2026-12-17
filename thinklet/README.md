@@ -12,7 +12,7 @@
 開発者やデモ展示向けの**デモ表示**(状態、字幕、AI に送った映像、ツールのログ)が見える。
 
 - パッケージ: `ai.fd.thinklet.app.agent`、Kotlin、Jetpack Compose、Hilt、minSdk 27(THINKLET は Android 8.1)
-- 通信: [`server/`](../server/) と WebSocket(常時接続)。仕様は [`protocol/01-protocol.md`](../protocol/01-protocol.md)
+- 通信: [`server/`](../server/) と WebSocket(常時接続)。仕様は [`docs/01-protocol.md`](../docs/01-protocol.md)
 - 状態: 主な機能(接続、会話、ボタン、ツール、カメラ、通知・音声案内、デモ表示、設定、デバイス間操作)は実装済みで、実機(THINKLET)と実サーバーで通し確認をしている
 
 ## できること
@@ -97,7 +97,7 @@ scrcpy                                           # デモ表示を、PC に映�
 | 資料                                                 | 内容                                                                                                       |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | [`docs/06-operations.md`](docs/06-operations.md)     | 運用メモ(導入、権限、設定、録画の取り出し、ネットワークの切り替え、トラブルシューティング、チェックリスト) |
-| [`protocol/01-protocol.md`](../protocol/01-protocol.md) | WebSocket プロトコル仕様(ルートの `protocol/` が正本)                                                      |
+| [`docs/01-protocol.md`](../docs/01-protocol.md) | WebSocket プロトコル仕様(ルートの `protocol/` が正本)                                                      |
 
 第三者のソフトウェアの帰属表示は [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 

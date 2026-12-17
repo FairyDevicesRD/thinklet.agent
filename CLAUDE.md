@@ -6,12 +6,12 @@ THINKLET / ESP32 の AI 対話エージェントシステムのモノレポ。�
 
 | ディレクトリ | 内容 | スタック |
 |---|---|---|
-| `protocol/` | WebSocket プロトコルの正本(仕様、JSON Schema、golden JSON) | Markdown / JSON |
+| `protocol/` | WebSocket プロトコルの JSON Schema と golden JSON(仕様の正本は `docs/01-protocol.md`) | JSON |
 | `server/` | サーバー(FastAPI、Gemini Live、モックサーバー) | Python 3.12+、uv、ruff、pytest |
 | `thinklet/` | THINKLET(Android 8.1)のクライアントアプリ | Kotlin、Gradle、Hilt、spotless + ktfmt |
 | `esp32/` | ESP32-S3(AtomS3R Cam + Atomic Echo Base)のファームウェア | ESP-IDF v5.5.3、C++、GoogleTest |
 
-作業するディレクトリの `CLAUDE.md` と `README.md` も読む。コマンドは、そのディレクトリで実行する。全体の説明は `README.md`、脆弱性の報告と運用上の注意は `SECURITY.md`。
+作業するディレクトリの `CLAUDE.md` と `README.md` も読む。設計、リスクと実測、実測の記録は `docs/`(索引は `docs/README.md`)。コマンドは、そのディレクトリで実行する。全体の説明は `README.md`、脆弱性の報告と運用上の注意は `SECURITY.md`。
 
 ## コマンド(コミットの前に、変更したディレクトリの分を実行する)
 
@@ -23,7 +23,7 @@ THINKLET / ESP32 の AI 対話エージェントシステムのモノレポ。�
 
 `protocol/` は 1 つだけで、3 つのテストが `protocol/examples/` を読む。変更は 1 つの PR にまとめる。
 
-1. `protocol/01-protocol.md` を変える。
+1. `docs/01-protocol.md` を変える。
 2. `protocol/schemas/` と `protocol/examples/`(valid と invalid)を更新する。
 3. `protocol/PROTOCOL_REVISION` を上げ、`server/src/thinklet_agent_server/main.py` の `PROTOCOL_REVISION` を同じ値にする。
 4. server、thinklet、esp32 の実装とテストを合わせ、3 つのテストを通す。

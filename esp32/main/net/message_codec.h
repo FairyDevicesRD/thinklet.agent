@@ -4,7 +4,7 @@
 #ifndef MAIN_NET_MESSAGE_CODEC_H_
 #define MAIN_NET_MESSAGE_CODEC_H_
 
-// WebSocket の制御メッセージ(JSON、protocol/01-protocol.md §3)の組み立てと解析。
+// WebSocket の制御メッセージ(JSON、docs/01-protocol.md §3)の組み立てと解析。
 // ESP-IDF に依存しない(cJSON だけ)ので、host テストで検証する。
 // 制御メッセージは頻度が低いので std::string を使う。音声フレームのホットパスでは使わない。
 

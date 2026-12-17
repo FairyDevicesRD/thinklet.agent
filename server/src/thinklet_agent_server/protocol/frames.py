@@ -1,4 +1,4 @@
-"""バイナリフレーム(protocol/01-protocol.md §2)。先頭1バイトが種別。"""
+"""バイナリフレーム(docs/01-protocol.md §2)。先頭1バイトが種別。"""
 
 from __future__ import annotations
 

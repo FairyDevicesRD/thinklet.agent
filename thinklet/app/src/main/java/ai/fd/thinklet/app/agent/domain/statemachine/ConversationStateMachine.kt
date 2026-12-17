@@ -8,7 +8,7 @@ import ai.fd.thinklet.app.agent.domain.model.ConversationState.Speaking
 import ai.fd.thinklet.app.agent.domain.model.ConversationState.Standby
 import ai.fd.thinklet.app.agent.domain.model.ConversationState.Thinking
 
-/** サーバーの `state`(`protocol/01-protocol.md` §3.4)。 */
+/** サーバーの `state`(`docs/01-protocol.md` §3.4)。 */
 enum class AgentPhase {
     Listening,
     Thinking,
@@ -97,7 +97,7 @@ object ConversationStateMachine {
     /** 開始に失敗したと見なすサーバーのエラー(Connecting 中に届いたら、Standby へ戻る)。 */
     private val startFailureCodes = setOf("live_unavailable", "unsupported", "internal")
 
-    /** 開始の拒否(`error(busy)`。`protocol/01-protocol.md` §3.2、§7.3)。 */
+    /** 開始の拒否(`error(busy)`。`docs/01-protocol.md` §3.2、§7.3)。 */
     private const val CODE_BUSY = "busy"
 
     fun reduce(state: ConversationState, event: Event): Transition =

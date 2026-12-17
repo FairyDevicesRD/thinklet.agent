@@ -4,7 +4,7 @@
 #ifndef MAIN_APP_VIDEO_GATE_H_
 #define MAIN_APP_VIDEO_GATE_H_
 
-// 映像(カメラ)を、いつ送ってよいかの規則(protocol/01-protocol.md §2、§3.2、§5.3、§7)。
+// 映像(カメラ)を、いつ送ってよいかの規則(docs/01-protocol.md §2、§3.2、§5.3、§7)。
 //   - カメラの電源は、会話中だけ入れる(conversation.start を送ったときから、会話が終わるまで)。
 //     準備(電源 + 初期化。約 0.8 秒)を、conversation.start から conversation.started
 //     までの間に済ませる。

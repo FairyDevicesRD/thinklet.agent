@@ -4,7 +4,7 @@
 #ifndef MAIN_AUDIO_AUDIO_CONSTANTS_H_
 #define MAIN_AUDIO_AUDIO_CONSTANTS_H_
 
-// 音声の固定パラメータ(protocol/01-protocol.md §6)。実機の動作を確認した値。
+// 音声の固定パラメータ(docs/01-protocol.md §6)。実機の動作を確認した値。
 
 #include <cstddef>
 #include <cstdint>

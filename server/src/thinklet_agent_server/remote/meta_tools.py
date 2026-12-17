@@ -1,4 +1,4 @@
-"""Gemini に渡すメタツール(protocol/01-protocol.md §7.1)。
+"""Gemini に渡すメタツール(docs/01-protocol.md §7.1)。
 
 クライアントが `hello.tools` に載せるものではなく、サーバーが、グループのデバイスの会話に追加する。
 """

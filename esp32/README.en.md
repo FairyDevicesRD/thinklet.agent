@@ -64,7 +64,7 @@ The three programs in this repository (`thinklet.agent`):
 | [`server/`](../server/) | Relay server (Gemini Live, tool bridging, cross-device control) |
 | [`protocol/`](../protocol/) | The canonical protocol definition shared by all three |
 
-The protocol spec is [`protocol/01-protocol.md`](../protocol/01-protocol.md) (Japanese). The JSON in `protocol/examples/` is used by the host tests. When you change the protocol, update the three implementations and their tests together in a single PR (see [`protocol/README.md`](../protocol/README.md)).
+The protocol spec is [`docs/01-protocol.md`](../docs/01-protocol.md) (Japanese). The JSON in `protocol/examples/` is used by the host tests. When you change the protocol, update the three implementations and their tests together in a single PR (see [`protocol/README.md`](../protocol/README.md)).
 
 Source layout (`main/`): `app/` (event coordination, state machine, half-duplex and video gates), `net/` (WebSocket, message codec, Wi-Fi), `audio/` (ES8311/I2S, Opus, playback queue, sound effects), `camera/` (camera power, JPEG encoding, frame sending), `input/` (button), `tools/` (device tools), `settings/` (NVS, serial console), `board/` (pin map). `host_test/` has unit tests that run without ESP-IDF (GoogleTest).
 
@@ -118,7 +118,7 @@ The golden JSON in `protocol/examples/` verifies that messages are built and par
 | File                      | Content                                                         |
 | ------------------------- | --------------------------------------------------------------- |
 | `docs/demo-runbook.md`    | Flashing, configuration, checks, troubleshooting (Japanese)     |
-| [`../protocol/01-protocol.md`](../protocol/01-protocol.md) | WebSocket protocol (Japanese; the root `protocol/` is canonical) |
+| [`../docs/01-protocol.md`](../docs/01-protocol.md) | WebSocket protocol (Japanese; the root `protocol/` is canonical) |
 | `THIRD_PARTY_NOTICES.md`  | Third-party software and attributions                           |
 
 ## Security

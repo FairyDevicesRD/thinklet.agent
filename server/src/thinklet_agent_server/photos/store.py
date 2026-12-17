@@ -1,4 +1,4 @@
-"""写真の保存(protocol/01-protocol.md §5.3 の image ツール。`take_photo` など)。
+"""写真の保存(docs/01-protocol.md §5.3 の image ツール。`take_photo` など)。
 
 `<photo_dir>/<デバイス名>/<YYYYmmdd-HHMMSS-mmm>.jpg`(時刻は **UTC**)。自動では消さない。
 ブロッキングな I/O はスレッドに逃がす。
