@@ -10,10 +10,3 @@ captures/
 # 認証情報・個人の設定(サンプルのみコミットする)
 local.properties
 agent_config.json
-
-# 公開しない設計・記録の文書(ローカルにだけ置く)
-docs/03-client-design.md
-docs/04-actuator-reference.md
-
-# 実測・実験の記録(ローカルにだけ置く。公開しない)
-docs/findings.md

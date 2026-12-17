@@ -12,9 +12,3 @@ idf_env.sh
 sdkconfig.defaults.local
 
 build-host/
-
-# 公開しない設計資料(ローカルにだけ置く。1 つずつ列挙する。docs/ 全体は指定しない)
-docs/06-esp32-firmware-design.md
-
-# 実測・実験の記録(ローカルにだけ置く。公開しない)
-docs/findings.md
