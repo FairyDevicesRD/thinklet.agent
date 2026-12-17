@@ -1,6 +1,6 @@
 # 運用手順書(サーバー)
 
-実機での動作確認や運用で、サーバー(`thinklet.agent.server`)を動かす人のための手順。**資格情報(トークン、ADC)と実際の IP は、この文書に書かない**(例は `<IP>`、`192.168.x.x`)。
+実機での動作確認や運用で、サーバー(`server/`)を動かす人のための手順。**資格情報(トークン、ADC)と実際の IP は、この文書に書かない**(例は `<IP>`、`192.168.x.x`)。
 プロトコルは `protocol/01-protocol.md`、モックサーバーは `docs/mock-server.md`。
 
 ## 1. 構成とポート
@@ -18,7 +18,7 @@
 ### 2.1 事前の準備(初回、または環境を変えたとき)
 
 ```bash
-cd thinklet.agent.server
+cd server   # このリポジトリのルートから
 uv sync
 brew install opus                        # Opus に必要なシステムライブラリ(Mac)
 cp config/devices.example.yaml config/devices.yaml    # すでにあれば不要。id と token を実機に合わせる
@@ -40,7 +40,7 @@ gcloud auth application-default print-access-token > /dev/null && echo "ADC OK"
 ### 2.3 実サーバー(8081)
 
 ```bash
-cd thinklet.agent.server
+cd server   # このリポジトリのルートから
 GOOGLE_CLOUD_PROJECT=<プロジェクトID> GOOGLE_CLOUD_LOCATION=us-central1 \
   uv run uvicorn thinklet_agent_server.main:app --host 0.0.0.0 --port 8081
 ```
@@ -197,7 +197,7 @@ Mac、THINKLET、ESP32 の3台を、**同じスマホのテザリング**に接�
 
 ### 8.3 thinklet(THINKLET)
 
-THINKLET 側の設定は、`thinklet.app.agent` リポジトリの手順書に従う。サーバーに必要なのは、次の2つ: 接続先 `ws://<IP>:8081/v1/ws`(`agent_config.json`)と、`Device-Id` / `token`(変わらない)。
+THINKLET 側の設定は、`thinklet/docs/06-operations.md` に従う。サーバーに必要なのは、次の2つ: 接続先 `ws://<IP>:8081/v1/ws`(`agent_config.json`)と、`Device-Id` / `token`(変わらない)。
 
 1. THINKLET の Wi-Fi を、テザリングに切り替える(`adb` で)。
 2. `agent_config.json` の接続先を `<IP>` に更新して、`adb push` する。
@@ -205,7 +205,7 @@ THINKLET 側の設定は、`thinklet.app.agent` リポジトリの手順書に�
 
 ### 8.4 esp32(ESP32)
 
-ESP32 側の設定は、`thinklet.agent.esp32` リポジトリの手順書に従う。**資格情報(SSID・パスワード)は、この文書にも、ログにも書かない**。
+ESP32 側の設定は、`esp32/docs/demo-runbook.md` に従う。**資格情報(SSID・パスワード)は、この文書にも、ログにも書かない**。
 
 1. `set wifi`(テザリングの SSID・パスワード。**2.4GHz** であることを確認する)。
 2. `set server`(`ws://<IP>:8081/v1/ws`)。

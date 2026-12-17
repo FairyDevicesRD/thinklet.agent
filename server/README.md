@@ -1,4 +1,4 @@
-# thinklet.agent.server
+# thinklet.agent / server
 
 [English](README.en.md) | 日本語
 
@@ -28,7 +28,7 @@ flowchart LR
     T["THINKLET<br/>(Android: マイク・スピーカー・カメラ)"]
     E["ESP32<br/>(AtomS3R Cam + Echo Base: Opus・半二重)"]
   end
-  subgraph Server["thinklet.agent.server(このリポジトリ)"]
+  subgraph Server["server/(このディレクトリ)"]
     WS["/v1/ws<br/>認証・Session"]
     TB["ToolBridge<br/>tool_call ⇄ tool_result"]
     RR["RemoteToolRouter<br/>list_devices / call_device_tool"]
@@ -46,15 +46,18 @@ flowchart LR
   LB <-- "音声・映像・ツール" --> G
 ```
 
-### 3 つのリポジトリの関係
+### 3 つのプログラムの関係
 
-| リポジトリ | 役割 |
+このリポジトリ(`thinklet.agent`)には、サーバーと 2 つのクライアント、それらが共有するプロトコルがある。
+
+| ディレクトリ | 役割 |
 |---|---|
-| `thinklet.agent.server`(このリポジトリ) | サーバー本体。**プロトコルの正本(`protocol/`)を持つ** |
-| [`thinklet.app.agent`](https://github.com/FairyDevicesRD/thinklet.app.agent) | THINKLET(Android)のクライアントアプリ |
-| [`thinklet.agent.esp32`](https://github.com/FairyDevicesRD/thinklet.agent.esp32) | ESP32(AtomS3R Cam + Atomic Echo Base)のファームウェア |
+| `server/`(このディレクトリ) | サーバー本体 |
+| [`protocol/`](../protocol/) | **プロトコルの正本**(3 つが共有する) |
+| [`thinklet/`](../thinklet/) | THINKLET(Android)のクライアントアプリ |
+| [`esp32/`](../esp32/) | ESP32(AtomS3R Cam + Atomic Echo Base)のファームウェア |
 
-- **プロトコル**(WebSocket。テキストの JSON と、種別つきのバイナリフレーム)の正本は、このリポジトリの [`protocol/`](protocol/01-protocol.md)(JSON Schema と、検証用の golden JSON つき)。リビジョンは `protocol/PROTOCOL_REVISION`(現在 1.0-rev4)。変更したら、`protocol/` を 2 つのクライアントのリポジトリに同期する。
+- **プロトコル**(WebSocket。テキストの JSON と、種別つきのバイナリフレーム)の正本は、ルートの [`protocol/`](../protocol/01-protocol.md)(JSON Schema と、検証用の golden JSON つき)。リビジョンは `protocol/PROTOCOL_REVISION`(現在 1.0-rev4)。変更するときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
 - クライアントは `Device-Id` と `Authorization: Bearer <token>` で接続し、`hello` で自分の能力(音声の形式、映像、ツール)を宣言する。サーバーは、その宣言に合わせて動く。
 - サーバーと ESP32 は、**同時に更新する**(rev4 の `image` ツールは、古いサーバーでは正しく扱われない)。
 
@@ -64,7 +67,7 @@ flowchart LR
 
 - **サーバーを動かす環境**: Python 3.12 以降、[uv](https://docs.astral.sh/uv/)、Opus のライブラリ(Mac は `brew install opus`、Debian 系は `apt install libopus0`)。
 - **Gemini につなぐとき**(下の「2.」): Google Cloud のプロジェクト(Vertex AI を使える状態)と、`gcloud` コマンド(ADC の設定に使う)。API キーは使わない。
-- **実機でつなぐとき**: THINKLET([開発者向けのサイト](https://fairydevicesrd.github.io/thinklet.app.developer/))と、ESP32(AtomS3R Cam + Atomic Echo Base)。クライアントは、別のリポジトリ(下の「関連リポジトリ」)にある。実機がなくても、下の「1.」「3.」で、サーバーの動作とクライアントの開発ができる。
+- **実機でつなぐとき**: THINKLET([開発者向けのサイト](https://fairydevicesrd.github.io/thinklet.app.developer/))と、ESP32(AtomS3R Cam + Atomic Echo Base)。クライアントは、[`thinklet/`](../thinklet/) と [`esp32/`](../esp32/) にある。実機がなくても、下の「1.」「3.」で、サーバーの動作とクライアントの開発ができる。
 - モックの応答音声と、`demo_check.py --mode live` の発話の生成には、macOS の `say` と `ffmpeg` を使う(それ以外の機能には要らない)。
 
 ### 1. Gemini なしで(数秒。認証不要)
@@ -100,7 +103,7 @@ uv run uvicorn thinklet_agent_server.main:app --host 0.0.0.0 --port 8081
 | `SERVER_HOST` / `SERVER_PORT` | 待ち受け | `0.0.0.0` / `8080` |
 | `DEVICES_FILE` | デバイスの設定 | `config/devices.yaml` |
 | `PREVIEW_TOKEN` | プレビューページの合言葉(**16 文字以上**)。**未設定なら、プレビューは無効**(404) | 未設定 |
-| `PHOTO_DIR` | image ツール(`take_photo`)の写真の保存先。相対なら、リポジトリ直下から | `photos/` |
+| `PHOTO_DIR` | image ツール(`take_photo`)の写真の保存先。相対なら、`server/` から | `photos/` |
 | `TOOL_TIMEOUT_MS` / `CONVERSATION_IDLE_TIMEOUT_MS` | ツールの応答待ち / 無操作で会話を終えるまで | 15000 / 120000 |
 
 **デバイスの設定**(`config/devices.yaml`。サンプルは [`config/devices.example.yaml`](config/devices.example.yaml)): デバイスごとに `id`(`Device-Id`)、`token`、呼び名(`name` / `aliases`)、`group`、`persona`(エージェントの人格)、`video`(映像の設定)を書く。グループには、同時に会話できるのを1台に制限する `exclusive_conversation` と、その方針 `exclusive_policy`(`first`: 先に会話している方を優先し、後からは断る。`latest`: 後から始めた方を優先)を指定できる。詳しくは、サンプルのコメントと、[`protocol/01-protocol.md`](protocol/01-protocol.md) の §7.3。
@@ -150,7 +153,7 @@ uv run python scripts/test_client.py --wav in.wav --out response.wav --url ws://
 
 | 文書 | 内容 |
 |---|---|
-| [`protocol/01-protocol.md`](protocol/01-protocol.md) | **プロトコルの仕様**(接続、フレーム、メッセージ、`state` の規則、デバイス間操作) |
+| [`protocol/01-protocol.md`](../protocol/01-protocol.md) | **プロトコルの仕様**(接続、フレーム、メッセージ、`state` の規則、デバイス間操作) |
 | [`spikes/gemini-live/README.md`](spikes/gemini-live/README.md) | Gemini Live の挙動を実測した検証コードと、その結果の要点 |
 | [`docs/runbook.md`](docs/runbook.md) | 運用手順(起動、ログ、トラブル対処、チェックリスト、テザリングへの切り替え) |
 | [`docs/mock-server.md`](docs/mock-server.md) | モックサーバー |
@@ -158,7 +161,6 @@ uv run python scripts/test_client.py --wav in.wav --out response.wav --url ws://
 ## ディレクトリ
 
 ```
-protocol/                  プロトコルの正本(01-protocol.md、schemas/、examples/)
 src/thinklet_agent_server/ サーバー本体
   session/                   Session、ToolBridge、state の送出規則、グループの排他
   live/                      Gemini Live への接続、再接続、設定の組み立て
@@ -190,13 +192,14 @@ config/                    devices.example.yaml
 - **認証は ADC。** API キー・トークンは使わず、`devices.yaml` と `.env` はコミットしない。ログに、音声・映像の内容は出さない。
 - **テスト**: 単体、プロトコルの golden JSON の検証、Gemini をモックした結合、シナリオの通し(`demo_check.py`)。`uv run pytest` で実行する(モックの音声アセットがないと、モックのテストはスキップされる)。
 
-## 関連リポジトリ
+## 関連
 
-- [`thinklet.app.agent`](https://github.com/FairyDevicesRD/thinklet.app.agent) — THINKLET アプリ(Android)
-- [`thinklet.agent.esp32`](https://github.com/FairyDevicesRD/thinklet.agent.esp32) — ESP32 ファームウェア(AtomS3R Cam + Atomic Echo Base)
+- [`thinklet/`](../thinklet/) — THINKLET アプリ(Android)
+- [`esp32/`](../esp32/) — ESP32 ファームウェア(AtomS3R Cam + Atomic Echo Base)
+- [ルートの README](../README.md) — 全体の説明
 
 ## ライセンス
 
-MIT ライセンス([`LICENSE`](LICENSE))。Copyright (c) 2026 Fairy Devices。
+MIT ライセンス([`LICENSE`](../LICENSE))。Copyright (c) 2026 Fairy Devices。
 
 使っている第三者のソフトウェアと、そのライセンス・帰属は、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) を参照。

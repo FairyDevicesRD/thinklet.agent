@@ -1,4 +1,4 @@
-"""thinklet.agent.server のエントリポイント(FastAPI、`/v1/ws`)。"""
+"""server/ のエントリポイント(FastAPI、`/v1/ws`)。"""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # 第三者のソフトウェアの帰属表示
 
-`thinklet.app.agent` が使っている、第三者のソフトウェアの一覧と、そのライセンス。
+`thinklet/`(THINKLET アプリ)が使っている、第三者のソフトウェアの一覧と、そのライセンス。
 バージョンは `gradle/libs.versions.toml` と `gradle/wrapper/gradle-wrapper.properties` に従う。ライセンスの全文は、各プロジェクトの公開ページを参照。
 
 ## 1. このアプリがビルド時に取り込むライブラリ(アプリに含まれる)

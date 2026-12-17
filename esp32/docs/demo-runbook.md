@@ -6,7 +6,7 @@ AtomS3R Cam + Atomic Echo Base を動かすための手順とトラブル対応�
 
 - M5Stack AtomS3R Cam + Atomic Echo Base(USB-C のケーブル 1 本。給電、書き込み、シリアルが、同じケーブル)
 - 外付けのボタン(HY2.0 ポートの GPIO2 と GND の間。接続と電圧の注意は `README.md`)
-- 開発用の PC と、**2.4GHz** の Wi-Fi(ESP32 は 5GHz に接続できない)。サーバー(`thinklet.agent.server`)が、同じ LAN で動いていること
+- 開発用の PC と、**2.4GHz** の Wi-Fi(ESP32 は 5GHz に接続できない)。サーバー(`server/`)が、同じ LAN で動いていること
 - サーバー: モック(Gemini なし)または実サーバー(Gemini につながる)。接続先の URL は、サーバーを起動する人が決める
 
 ## 2. 書き込みの手順

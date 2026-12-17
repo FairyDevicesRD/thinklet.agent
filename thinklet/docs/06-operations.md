@@ -1,6 +1,6 @@
 # 運用メモ(THINKLET クライアント)
 
-THINKLET に `thinklet.app.agent` を入れて、動かして、デモで使うための手順。**実機で確認した手順だけ**を書く。
+THINKLET に `thinklet/` のアプリを入れて、動かして、デモで使うための手順。**実機で確認した手順だけ**を書く。
 測っていない所要時間は「未計測」と書く。
 
 - パッケージ名: `ai.fd.thinklet.app.agent`、`MainActivity`: `ai.fd.thinklet.app.agent.ui.MainActivity`
@@ -145,10 +145,10 @@ scrcpy -s <シリアル>
 
 | 作業 | 内容 | 時間の目安 |
 |---|---|---|
-| 1. Mac(サーバー) | Mac をテザリングにつなぎ、**Mac の IP を確認**(`ipconfig getifaddr en0`)。サーバーを起動し、`curl -s localhost:8081/healthz` で確認(`thinklet.agent.server` の `docs/runbook.md`) | 未計測 |
+| 1. Mac(サーバー) | Mac をテザリングにつなぎ、**Mac の IP を確認**(`ipconfig getifaddr en0`)。サーバーを起動し、`curl -s localhost:8081/healthz` で確認(`server/docs/runbook.md`) | 未計測 |
 | 2. THINKLET の Wi-Fi | **scrcpy の画面で、設定 → Wi-Fi から、テザリングを選んで、パスワードを入力する**(Android 8.1 には、`adb` で Wi-Fi につなぐコマンドがない)。パスワードは、このリポジトリに書かない | 未計測(実機で測る) |
 | 3. THINKLET の接続先 | `agent_config.json` の `server_url` を `ws://<MacのIP>:8081/v1/ws` にして `adb push`(上の §6)。約 1 秒でつなぎ直す(確認済み) | 約 1 秒(確認済み) + 手作業 |
-| 4. ESP32 | `thinklet.agent.esp32` の手順で、`set wifi`(SSID・パスワード)、`set server`、reboot。2.4GHz を確認(資格情報は、このリポジトリに書かない) | `esp32` の手順書に従う |
+| 4. ESP32 | `esp32/docs/demo-runbook.md` の手順で、`set wifi`(SSID・パスワード)、`set server`、reboot。2.4GHz を確認(資格情報は、このリポジトリに書かない) | `esp32` の手順書に従う |
 | 5. 疎通確認 | `curl -s <MacのIP>:8081/healthz` の `sessions` が 2。THINKLET の画面が「待機中」 | 未計測 |
 
 - つなぎ直したあと、**「接続しました」の音声案内**が鳴る場合がある(切断の案内を話した後に直ったとき)。

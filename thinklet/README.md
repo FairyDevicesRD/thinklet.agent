@@ -1,4 +1,4 @@
-# thinklet.app.agent
+# thinklet.agent / thinklet
 
 [English](README.en.md) | 日本語
 
@@ -12,7 +12,7 @@
 開発者やデモ展示向けの**デモ表示**(状態、字幕、AI に送った映像、ツールのログ)が見える。
 
 - パッケージ: `ai.fd.thinklet.app.agent`、Kotlin、Jetpack Compose、Hilt、minSdk 27(THINKLET は Android 8.1)
-- 通信: `thinklet.agent.server` と WebSocket(常時接続)。仕様は [`protocol/01-protocol.md`](protocol/01-protocol.md)
+- 通信: [`server/`](../server/) と WebSocket(常時接続)。仕様は [`protocol/01-protocol.md`](../protocol/01-protocol.md)
 - 状態: 主な機能(接続、会話、ボタン、ツール、カメラ、通知・音声案内、デモ表示、設定、デバイス間操作)は実装済みで、実機(THINKLET)と実サーバーで通し確認をしている
 
 ## できること
@@ -42,13 +42,13 @@ flowchart LR
         CTRL --> VOICE["効果音 + 音声案内<br/>(Josee TTS)"]
         CTRL --> DEMO["デモ表示<br/>(scrcpy)"]
     end
-    WS <-->|"WebSocket<br/>JSON + バイナリ"| SRV["thinklet.agent.server"]
+    WS <-->|"WebSocket<br/>JSON + バイナリ"| SRV["サーバー(server/)"]
     SRV <-->|"Gemini Live"| GEM["Gemini"]
     SRV <-->|"同じプロトコル"| ESP["ESP32 のデバイス"]
 ```
 
 - **状態機械**(`domain/statemachine/`)は、副作用を持たない純粋な関数。`AgentController`(`data/service/`)が、その結果(マイクの開始、`conversation.stop` の送信など)を実行する。
-- **プロトコル**(`protocol/`)の正本は、`thinklet.agent.server`。テストは、そこから同期した golden JSON(`protocol/examples/`)で、メッセージの組み立てと解析を往復で確認する。
+- **プロトコル**の正本は、ルートの [`protocol/`](../protocol/)。テストは、その golden JSON(`protocol/examples/`)で、メッセージの組み立てと解析を往復で確認する。
 - 層: `ui/`(ボタン、デモ表示)→ `domain/`(状態機械、ツール、デモの表示内容)→ `data/`(WebSocket、音声、カメラ、LED、TTS、設定、サービス)。依存性の注入は Hilt(`di/`)。
 
 ## 使い方の例
@@ -65,7 +65,7 @@ flowchart LR
 
 - **THINKLET**(Android 8.1)と、USB ケーブル。`adb` が使えること。
 - **ビルド環境**: JDK 17、Android SDK(`compileSdk` 36)。デモ表示を PC に映すなら [scrcpy](https://github.com/Genymobile/scrcpy)。
-- **サーバー**: `thinklet.agent.server`(下の「関連リポジトリ」)を、THINKLET から届くネットワークで動かす。サーバーの `devices.yaml` の `device_id` / `device_token` を、このアプリの設定(下記)と合わせる。
+- **サーバー**: [`server/`](../server/)(下の「全体の構成」)を、THINKLET から届くネットワークで動かす。サーバーの `devices.yaml` の `device_id` / `device_token` を、このアプリの設定(下記)と合わせる。
 - **THINKLET SDK の取得**: `ai.fd.thinklet:sdk-audio` / `sdk-led` は GitHub Packages で配布されている。`read:packages` 権限の GitHub のトークンを用意し、`local.properties` の `USERNAME` と `TOKEN`(または、同じ名前の環境変数)に書く。
 - (任意)日本語の音声案内に、Josee TTS(別のアプリ。下記)。
 
@@ -82,7 +82,7 @@ adb shell am start -n ai.fd.thinklet.app.agent/.ui.MainActivity
 scrcpy                                           # デモ表示を、PC に映す
 ```
 
-- 接続先のサーバーは、`thinklet.agent.server`(本物のサーバーと、Gemini なしで開発できるモックサーバー)。
+- 接続先のサーバーは、[`server/`](../server/)(本物のサーバーと、Gemini なしで開発できるモックサーバー)。
 - 日本語の音声案内には、Josee TTS(別のアプリ)を入れる。APK は、このリポジトリに入れていない。導入手順は [`docs/06-operations.md`](docs/06-operations.md) の §7。
 - 導入、権限、設定、ボタンの割り当て(`key_config.json`。`key_config.example.json` の使い方は §5)、録画の取り出し、ネットワークの切り替え、トラブルシューティング、使う前のチェックリストは、[`docs/06-operations.md`](docs/06-operations.md)。
 - 録画と写真の取り出し: `./scripts/pull-media.sh`。録画の音声を切るときは、`agent_config.json` に `"recording": {"audio": false}`。
@@ -97,21 +97,22 @@ scrcpy                                           # デモ表示を、PC に映�
 | 資料                                                 | 内容                                                                                                       |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | [`docs/06-operations.md`](docs/06-operations.md)     | 運用メモ(導入、権限、設定、録画の取り出し、ネットワークの切り替え、トラブルシューティング、チェックリスト) |
-| [`protocol/01-protocol.md`](protocol/01-protocol.md) | WebSocket プロトコル仕様(正本は `thinklet.agent.server` の `protocol/`)                                    |
+| [`protocol/01-protocol.md`](../protocol/01-protocol.md) | WebSocket プロトコル仕様(ルートの `protocol/` が正本)                                                      |
 
 第三者のソフトウェアの帰属表示は [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
-## 関連リポジトリと、全体の構成
+## 全体の構成
 
-3 つのリポジトリで 1 つのシステムを作る。どのデバイスも、同じ WebSocket プロトコルで `thinklet.agent.server` につながり、サーバーが Gemini Live との間を仲立ちする。
+このリポジトリ(`thinklet.agent`)の 3 つのプログラムで、1 つのシステムを作る。どのデバイスも、同じ WebSocket プロトコルで `server/` につながり、サーバーが Gemini Live との間を仲立ちする。全体の説明は、[ルートの README](../README.md)。
 
-| リポジトリ                                                                           | 役割                                                                                                                     |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| [`thinklet.app.agent`](https://github.com/FairyDevicesRD/thinklet.app.agent)(このリポジトリ) | THINKLET(Android 8.1、画面なし)のクライアントアプリ                                                                      |
-| [`thinklet.agent.server`](https://github.com/FairyDevicesRD/thinklet.agent.server)   | サーバー。Gemini Live との接続、デバイス間操作の中継、**プロトコルの正本**(`protocol/`)、Gemini を使わないモックサーバー |
-| [`thinklet.agent.esp32`](https://github.com/FairyDevicesRD/thinklet.agent.esp32)     | ESP32(AtomS3R Cam + Atomic Echo Base。画面なし、外付けボタン 1 つ)のクライアント                                         |
+| ディレクトリ | 役割 |
+| --- | --- |
+| [`thinklet/`](.)(このアプリ) | THINKLET(Android 8.1、画面なし)のクライアントアプリ |
+| [`server/`](../server/) | サーバー。Gemini Live との接続、デバイス間操作の中継、Gemini を使わないモックサーバー |
+| [`esp32/`](../esp32/) | ESP32(AtomS3R Cam + Atomic Echo Base。画面なし、外付けボタン 1 つ)のクライアント |
+| [`protocol/`](../protocol/) | プロトコルの正本(3 つが共有する)。現在のリビジョンは `protocol/PROTOCOL_REVISION` |
 
-- **プロトコルの正本は `thinklet.agent.server` の `protocol/`**。このリポジトリの `protocol/` は、そこから `scripts/sync-protocol.sh` でコピーしたもの(編集しない)。現在のリビジョンは `protocol/PROTOCOL_REVISION`。
+- プロトコルを変えるときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
 - 関連:[`thinklet.app.actuator`](https://github.com/FairyDevicesRD/thinklet.app.actuator) は、THINKLET を MCP で操作する別のアプリ(Actuator)。このアプリとは独立で、その実装の一部(アプリの起動情報、LED、ローカル TTS の使い方)を参考にしている。
 
 ## このアプリの設計の要点
@@ -126,4 +127,4 @@ scrcpy                                           # デモ表示を、PC に映�
 
 ## ライセンス
 
-[MIT License](LICENSE)(Copyright (c) 2026 Fairy Devices)。使っている第三者のソフトウェアとそのライセンスは、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) を参照。
+[MIT License](../LICENSE)(Copyright (c) 2026 Fairy Devices)。使っている第三者のソフトウェアとそのライセンスは、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) を参照。

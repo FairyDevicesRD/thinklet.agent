@@ -1,7 +1,7 @@
 # モックサーバー
 
 `scripts/mock_server.py`。**Gemini も ADC も使わず**、`protocol/01-protocol.md` どおりに応答する。
-THINKLET(`thinklet.app.agent`)と ESP32(`thinklet.agent.esp32`)が、サーバー本体の完成を待たずに開発できるようにするためのもの。
+THINKLET(`thinklet/`)と ESP32(`esp32/`)が、サーバー本体の完成を待たずに開発できるようにするためのもの。
 実サーバーとは**別のコード**で、本体(`src/`)には依存しない。
 
 ## 起動
@@ -15,7 +15,7 @@ uv run python scripts/make_mock_assets.py     # macOS の say / afconvert と、
 `scripts/mock_assets/` に、WAV と Opus のパケット列ができる(`.gitignore` 済み)。**macOS 以外では生成できない**ので、macOS で作ったディレクトリをコピーする。アセットがないまま起動すると、「`make_mock_assets.py` を先に実行」というエラーで終わる。
 
 ```bash
-cd thinklet.agent.server
+cd server   # このリポジトリのルートから
 cp config/devices.example.yaml config/devices.yaml   # なくてもよい(example を使う)
 uv run python scripts/mock_server.py --port 8080
 ```

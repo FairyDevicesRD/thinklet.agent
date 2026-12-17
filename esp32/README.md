@@ -1,9 +1,9 @@
-# thinklet.agent.esp32
+# thinklet.agent / esp32
 
 [English](README.en.md) | 日本語
 
 M5Stack **AtomS3R Cam + Atomic Echo Base** で動く、**音声と映像の AI 対話エージェント**のクライアントファームウェア(ESP-IDF v5.5.3、C++)。
-ボタンを押して話しかけると、`thinklet.agent.server` を通して Gemini Live と日本語で会話する。会話中は、カメラの映像をサーバーへ送り、「いま見えているものを教えて」のように、見たものについて聞ける。
+ボタンを押して話しかけると、[`server/`](../server/) を通して Gemini Live と日本語で会話する。会話中は、カメラの映像をサーバーへ送り、「いま見えているものを教えて」のように、見たものについて聞ける。
 THINKLET(画面のない首掛けの Android デバイス)と同じサーバー・同じプロトコルで動き、**デバイス間操作**(別のデバイスのエージェントが、この端末の音量などを操作する)にも対応する。
 
 - **画面はない**。状態は、効果音で知らせる。
@@ -18,7 +18,7 @@ THINKLET(画面のない首掛けの Android デバイス)と同じサーバー�
 | Atomic Echo Base    | スピーカーとマイク(ES8311)。AtomS3R Cam の下に重ねる                                                |
 | ボタン(1 つ)        | 押すと信号線が GND につながるもの。確認済み: Seeed Grove LED Button(Red)                            |
 | USB ケーブル        | 書き込み・給電・シリアルコンソール(USB Serial/JTAG)                                                 |
-| サーバー            | `thinklet.agent.server`(Gemini につながる実サーバー、または Gemini なしのモックサーバー)            |
+| サーバー            | [`server/`](../server/)(Gemini につながる実サーバー、または Gemini なしのモックサーバー)            |
 | 開発環境            | macOS または Linux、Python 3.9〜3.13、git、ネットワーク(ESP-IDF の展開に必要)                       |
 
 ### ボタンの接続
@@ -60,24 +60,25 @@ Grove LED Button(Red)を Grove ケーブルでつなぐと、ボタンの信号�
 ## 全体の構成
 
 ```text
-   THINKLET (Android)          AtomS3R Cam + Echo Base (このリポジトリ)
-   thinklet.app.agent                 thinklet.agent.esp32
+   THINKLET (Android)          AtomS3R Cam + Echo Base (esp32/)
+   thinklet/                          esp32/
           │  WebSocket (JSON + Opus)        │  WebSocket (JSON + Opus 24kHz + JPEG)
           └──────────────┬──────────────────┘
                          ▼
-               thinklet.agent.server  ── Gemini Live
+                   server/  ── Gemini Live
                (中継、ツールの橋渡し、デバイス間操作)
 ```
 
-3 つのリポジトリの関係:
+このリポジトリ(`thinklet.agent`)の 3 つのプログラムの関係:
 
-| リポジトリ                             | 役割                                                                                                  |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `thinklet.agent.esp32`(このリポジトリ) | ESP32(AtomS3R Cam + Echo Base)のクライアントファームウェア                                            |
-| `thinklet.app.agent`                   | THINKLET(Android)のクライアントアプリ                                                                 |
-| `thinklet.agent.server`                | 中継サーバー。Gemini Live との接続、ツールの橋渡し、デバイス間操作、**プロトコルの正本(`protocol/`)** |
+| ディレクトリ | 役割 |
+| --- | --- |
+| `esp32/`(このファームウェア) | ESP32(AtomS3R Cam + Echo Base)のクライアントファームウェア |
+| [`thinklet/`](../thinklet/) | THINKLET(Android)のクライアントアプリ |
+| [`server/`](../server/) | 中継サーバー。Gemini Live との接続、ツールの橋渡し、デバイス間操作 |
+| [`protocol/`](../protocol/) | プロトコルの正本(3 つが共有する) |
 
-プロトコルの仕様は `protocol/01-protocol.md`。正本は `thinklet.agent.server` の `protocol/` で、このリポジトリの `protocol/` は、`scripts/sync-protocol.sh` で同期したコピー(**直接編集しない**)。`protocol/examples/` の JSON は、host テストで使う。
+プロトコルの仕様は [`protocol/01-protocol.md`](../protocol/01-protocol.md)。`protocol/examples/` の JSON は、host テストで使う。プロトコルを変えるときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
 
 ### 設計の要点
 
@@ -106,7 +107,7 @@ host_test/   ESP-IDF なしで動く単体テスト(GoogleTest)
 
 ## サーバーの準備
 
-サーバーは [`thinklet.agent.server`](https://github.com/FairyDevicesRD/thinklet.agent.server)(別のリポジトリ)。詳しくは、そちらの README を参照。ここでは、ファームウェアをつなぐための最小限だけを書く。
+サーバーは [`server/`](../server/)(このリポジトリ内)。詳しくは、[`server/README.md`](../server/README.md) を参照。ここでは、ファームウェアをつなぐための最小限だけを書く。
 
 - **Gemini なし(動作確認用のモック)**: `uv sync` → `uv run python scripts/make_mock_assets.py`(初回のみ)→ `uv run python scripts/mock_server.py --port 8080`。接続先は `ws://<サーバーの PC の IP>:8080/v1/ws`。モックは、登録のない `Device-Id` を拒否する(`config/devices.example.yaml` を `config/devices.yaml` にコピーして、この端末の MAC を書く。`devices.yaml` があれば、モックはそちらを優先して読む。または `--no-auth` で起動する)。
 - **Gemini につなぐ(実サーバー)**: Google Cloud のプロジェクト(Vertex AI が使える状態)と `gcloud`(ADC の設定)が要る。`config/devices.yaml` と `.env` を用意して、`uv run uvicorn thinklet_agent_server.main:app --host 0.0.0.0 --port 8081` で起動する。接続先は `ws://<サーバーの PC の IP>:8081/v1/ws`。
@@ -142,7 +143,7 @@ Wi-Fi(2.4GHz)、サーバーの URL、デバイスのトークンは、USB の�
 
 - 設定を反映するには、再起動する。USB の抜き差しが確実(シリアルのポートを開くと、実機が再起動する。`reboot` のあと、まれに USB が固まる)。
 - **デバイスの ID は、MAC アドレス**(起動ログの `device id`)。サーバーの `devices.yaml` に、この ID と token を登録しておく。
-- サーバーは、`thinklet.agent.server`(Gemini なしのモックサーバーと、Gemini につながる実サーバーがある)。
+- サーバーは、[`server/`](../server/)(Gemini なしのモックサーバーと、Gemini につながる実サーバーがある)。
 
 ## テスト
 
@@ -158,17 +159,17 @@ scripts/host_test.sh      # ESP-IDF 不要(初回のみ、GoogleTest と cJSON �
 | ファイル                  | 内容                                                 |
 | ------------------------- | ---------------------------------------------------- |
 | `docs/demo-runbook.md`    | 書き込み、設定、動作確認、トラブル対応               |
-| `protocol/01-protocol.md` | WebSocket プロトコル(`thinklet.agent.server` が正本) |
+| [`../protocol/01-protocol.md`](../protocol/01-protocol.md) | WebSocket プロトコル(ルートの `protocol/` が正本) |
 | `THIRD_PARTY_NOTICES.md`  | 使っている OSS、流用したコードの帰属                 |
 
-関連リポジトリ: `thinklet.agent.server`(サーバー)、`thinklet.app.agent`(THINKLET アプリ)。
+関連: [`server/`](../server/)(サーバー)、[`thinklet/`](../thinklet/)(THINKLET アプリ)、全体の説明は [ルートの README](../README.md)。
 
 ## セキュリティ
 
-脆弱性の報告の方法と、運用上の注意(平文の `ws://`、認証情報、カメラ・マイク、写真の保存など)は、`SECURITY.md` を参照。
+脆弱性の報告の方法と、運用上の注意(平文の `ws://`、認証情報、カメラ・マイク、写真の保存など)は、ルートの [`SECURITY.md`](../SECURITY.md) の「esp32/」の節を参照。
 
 ## ライセンス
 
-MIT License(`LICENSE`)。使っている OSS と、流用したコードの帰属は、`THIRD_PARTY_NOTICES.md` を参照。
+MIT License([`LICENSE`](../LICENSE))。使っている OSS と、流用したコードの帰属は、`THIRD_PARTY_NOTICES.md` を参照。
 
 **注意**: ファームウェアが使う Espressif のコンポーネント(`esp_audio_codec`、`esp_new_jpeg`)のライセンスは、**Espressif の製品(ESP32 シリーズ)での使用に限られる**。このファームウェアは ESP32-S3 専用なので問題ないが、他のチップに移植するときは、各コンポーネントのライセンスを確認すること。

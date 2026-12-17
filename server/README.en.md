@@ -1,4 +1,4 @@
-# thinklet.agent.server
+# thinklet.agent / server
 
 English | [日本語](README.md)
 
@@ -15,15 +15,18 @@ English | [日本語](README.md)
 - Conversations longer than 10 minutes continue through reconnection (session resumption).
 - A mock server that needs no Gemini, and automated scenario checks (`scripts/demo_check.py`).
 
-## Repositories
+## The three programs
 
-| Repository | Role |
+This repository (`thinklet.agent`) holds the server, two clients, and the protocol they share.
+
+| Directory | Role |
 |---|---|
-| `thinklet.agent.server` (this repo) | The server. **Owns the protocol (`protocol/`)** |
-| [`thinklet.app.agent`](https://github.com/FairyDevicesRD/thinklet.app.agent) | THINKLET (Android) client app |
-| [`thinklet.agent.esp32`](https://github.com/FairyDevicesRD/thinklet.agent.esp32) | ESP32 firmware (AtomS3R Cam + Atomic Echo Base) |
+| `server/` (this directory) | The server |
+| [`protocol/`](../protocol/) | **The canonical protocol definition** (shared by all three) |
+| [`thinklet/`](../thinklet/) | THINKLET (Android) client app |
+| [`esp32/`](../esp32/) | ESP32 firmware (AtomS3R Cam + Atomic Echo Base) |
 
-The WebSocket protocol is specified in [`protocol/01-protocol.md`](protocol/01-protocol.md) (Japanese), with JSON Schemas and golden JSON examples. Update the server and the ESP32 firmware together (protocol revision `protocol/PROTOCOL_REVISION`).
+The WebSocket protocol is specified in [`protocol/01-protocol.md`](../protocol/01-protocol.md) (Japanese), with JSON Schemas and golden JSON examples (protocol revision `protocol/PROTOCOL_REVISION`). When you change the protocol, update the three implementations and their tests together in a single PR (see [`protocol/README.md`](../protocol/README.md)).
 
 ## Quick start
 
@@ -55,8 +58,8 @@ uv run python scripts/make_mock_assets.py   # first time only
 uv run python scripts/mock_server.py --port 8080
 ```
 
-See [`.env.example`](.env.example) for settings (`PREVIEW_TOKEN`, `PHOTO_DIR`, …), [`docs/runbook.md`](docs/runbook.md) (Japanese) for operations, and [`SECURITY.md`](SECURITY.md) for security notes. The server speaks plain `ws://` and HTTP: use it on a trusted LAN, or put a TLS-terminating reverse proxy in front of it and expose `wss://` (WebSocket) and `https://` (preview).
+See [`.env.example`](.env.example) for settings (`PREVIEW_TOKEN`, `PHOTO_DIR`, …), [`docs/runbook.md`](docs/runbook.md) (Japanese) for operations, and [`SECURITY.md`](../SECURITY.md) for security notes. The server speaks plain `ws://` and HTTP: use it on a trusted LAN, or put a TLS-terminating reverse proxy in front of it and expose `wss://` (WebSocket) and `https://` (preview).
 
 ## License
 
-MIT ([`LICENSE`](LICENSE)). Third-party software and its licenses: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+MIT ([`LICENSE`](../LICENSE)). Third-party software and its licenses: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
