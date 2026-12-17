@@ -4,13 +4,22 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "thinklet/**"
+      - ".github/workflows/spotless.yaml"
   pull_request:
     branches:
       - main
+    paths:
+      - "thinklet/**"
+      - ".github/workflows/spotless.yaml"
 
 jobs:
   spotless:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: thinklet
 
     steps:
       - name: Checkout code

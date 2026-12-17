@@ -1,0 +1,42 @@
+name: CI
+
+# 手動実行(workflow_dispatch)のみ。ビルドとテストの CI は、利用者がソースから実行する方針のため、自動では動かさない。
+# thinklet は、THINKLET SDK の取得に GitHub Packages のトークンが要る。
+# 自動で動かすときは、下の push / pull_request のコメントを外す(workflow_dispatch は残してよい)。
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # pull_request:
+
+jobs:
+  thinklet:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: thinklet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Style check, test and lint
+        env:
+          USERNAME: ${{ secrets.THINKLET_SDK_USERNAME }}
+          TOKEN: ${{ secrets.THINKLET_SDK_TOKEN }}
+        run: ./gradlew spotlessCheck test lint
+
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
