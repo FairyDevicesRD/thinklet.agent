@@ -26,3 +26,6 @@ voice_samples/
 
 # 非公開の設計資料(ローカルだけ)。ワイルドカードで docs/ 全体は指定しない
 /docs/02-server-design.md
+
+# 実測・実験の記録(ローカルにだけ置く。公開しない)
+docs/findings.md

@@ -38,4 +38,4 @@ THINKLET / ESP32 の AI 対話エージェントシステムのモノレポ。�
 - 新しい依存を足したら、そのディレクトリの `THIRD_PARTY_NOTICES.md` を更新する。
 - README は日本語と英語の両方を直す(`README.md` と `README.en.md`)。
 - 識別子の旧名(Gradle の `rootProject.name`、pyproject の `name`、FastAPI の `title`、`protocol/schemas` の `$id`、Kotlin のパッケージ名 `ai.fd.thinklet.app.agent`)は、変えない。
-- 個人用の指示は、`CLAUDE.local.md`(gitignore 済み)に書く。
+- 個人用の指示は、`CLAUDE.local.md`(gitignore 済み。各ディレクトリにも置ける)に書く。あれば、最初に読む。
