@@ -1,0 +1,5 @@
+# gitleaks の設定。既定のルールを使う。
+title = "thinklet.app.agent"
+
+[extend]
+useDefault = true

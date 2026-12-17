@@ -1,0 +1,11 @@
+{
+  "type": "hello.ack",
+  "audio_down": {
+    "codec": "opus",
+    "sample_rate": 24000,
+    "channels": 1,
+    "frame_ms": 60
+  },
+  "tool_timeout_ms": 15000,
+  "conversation_idle_timeout_ms": 120000
+}

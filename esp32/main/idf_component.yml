@@ -1,0 +1,8 @@
+## 依存コンポーネント。ESP-IDF v5.5.3 との組み合わせを確認して、版を固定している。
+dependencies:
+  idf: ">=5.5.0,<6.0.0"
+  espressif/esp_codec_dev: "==1.5.3"
+  espressif/esp_audio_codec: "~2.4.0"
+  espressif/esp_websocket_client: "~1.8.0"
+  espressif/esp32-camera: "~2.2.0"
+  espressif/esp_new_jpeg: "~0.6.1"

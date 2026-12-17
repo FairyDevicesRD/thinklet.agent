@@ -1,0 +1,6 @@
+{
+  "server_url": "ws://192.168.1.10:8080/v1/ws",
+  "device_id": "thinklet-001",
+  "device_token": "change-me",
+  "launch_apps": ["proximitychecker"]
+}

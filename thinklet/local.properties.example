@@ -1,0 +1,12 @@
+# このファイルを local.properties にコピーして書き換える(local.properties はコミットしない)。
+# BuildConfig の初期値として読み込む。
+# サーバーの config/devices.yaml と、device_id / device_token をそろえる。
+sdk.dir=/Users/YOUR_NAME/Library/Android/sdk
+
+# THINKLET SDK(GitHub Packages)の取得用。TOKEN は read:packages 権限の GitHub のトークン
+USERNAME=your-github-user-name
+TOKEN=your-github-token
+
+AGENT_SERVER_URL=ws://192.168.1.10:8080/v1/ws
+AGENT_DEVICE_ID=thinklet-001
+AGENT_DEVICE_TOKEN=change-me

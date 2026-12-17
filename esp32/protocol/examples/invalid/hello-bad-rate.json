@@ -1,0 +1,51 @@
+{
+  "type": "hello",
+  "protocol_version": 1,
+  "device": {
+    "id": "thinklet-001",
+    "type": "thinklet",
+    "model": "THINKLET",
+    "app_version": "0.1.0"
+  },
+  "audio": {
+    "codec": "pcm16",
+    "sample_rate": 8000,
+    "channels": 1
+  },
+  "capabilities": {
+    "video": "stream",
+    "duplex": "full",
+    "camera": {
+      "max_edge": 1280
+    }
+  },
+  "tools": [
+    {
+      "name": "set_volume",
+      "description": "端末の音量を0〜100%で設定する",
+      "remote": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "level"
+        ]
+      }
+    },
+    {
+      "name": "take_snapshot",
+      "description": "カメラで1枚撮影して、AIに見せる",
+      "remote": false,
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

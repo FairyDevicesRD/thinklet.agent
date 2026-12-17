@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinklet-agent.example/protocol/v1/error.schema.json",
+  "title": "error(server→client)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "error"
+    },
+    "code": {
+      "enum": [
+        "bad_request",
+        "live_unavailable",
+        "tool_timeout",
+        "session_limit",
+        "busy",
+        "unsupported",
+        "internal"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "fatal": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "type",
+    "code",
+    "message"
+  ]
+}

@@ -1,0 +1,11 @@
+# ボードに依存しない設定。ボード固有は sdkconfig.defaults.atoms3r-echo-base。
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+CONFIG_FREERTOS_HZ=1000
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_CXX_EXCEPTIONS=n
+# 待機中も接続を維持し、tool_call の応答遅延を避けるため、Wi-Fi の省電力は切る(R23)
+CONFIG_ESP_WIFI_PS_NONE=y
+# Opus のエンコード/デコードは大きなスタックを使う(上流は約24KB)。E0 の確認用に main も広げる
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=24576

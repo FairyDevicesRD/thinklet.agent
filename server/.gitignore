@@ -1,0 +1,41 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# 認証情報・個人の設定(サンプルのみコミットする)
+.env
+config/devices.yaml
+
+# スパイクの生成物
+spikes/**/results/
+spikes/**/audio/
+spikes/**/.venv/
+
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+.claude/worktrees/
+
+# モックサーバーの音声アセット(macOS の say で生成。リポジトリには含めず、利用者が scripts/make_mock_assets.py で作る)
+scripts/mock_assets/
+
+# 声の聴き比べのサンプル(scripts/voice_samples.py が作る)
+voice_samples/
+
+# 内部向けの運用文書(ローカルにだけ置く。公開しない)
+/CLAUDE.md
+/docs/team-operations.md
+/docs/findings.md
+/photos/
+
+# 非公開の設計資料(ローカルだけ。共有文書の正本は設計用リポジトリ)。ワイルドカードで docs/ 全体は指定しない
+/docs/00-overview.md
+/docs/02-server-design.md
+/docs/05-risks-and-open-issues.md
+/docs/07-demo-runthrough.md
+/docs/.synced-from

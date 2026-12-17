@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinklet-agent.example/protocol/v1/transcript.schema.json",
+  "title": "transcript(server→client)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "transcript"
+    },
+    "turn_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "role": {
+      "enum": [
+        "user",
+        "agent"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "description": "そのターンの先頭からの累積した全文。受信のたびに表示を置き換える"
+    },
+    "final": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "type",
+    "turn_id",
+    "role",
+    "text",
+    "final"
+  ]
+}

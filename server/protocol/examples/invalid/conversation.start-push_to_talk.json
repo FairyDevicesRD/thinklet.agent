@@ -1,0 +1,4 @@
+{
+  "type": "conversation.start",
+  "mode": "push_to_talk"
+}

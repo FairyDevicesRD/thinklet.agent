@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinklet-agent.example/protocol/v1/hello.ack.schema.json",
+  "title": "hello.ack(server→client)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hello.ack"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "ログとデバッグ用。動作には使わない"
+    },
+    "audio_down": {
+      "type": "object",
+      "properties": {
+        "codec": {
+          "enum": [
+            "pcm16",
+            "opus"
+          ]
+        },
+        "sample_rate": {
+          "const": 24000
+        },
+        "channels": {
+          "const": 1
+        },
+        "frame_ms": {
+          "enum": [
+            20,
+            40,
+            60
+          ]
+        }
+      },
+      "required": [
+        "codec",
+        "sample_rate",
+        "channels"
+      ]
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "fps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_edge": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "snapshot_max_edge": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "jpeg_quality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "max_edge",
+        "snapshot_max_edge",
+        "jpeg_quality"
+      ]
+    },
+    "tool_timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "conversation_idle_timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "type",
+    "session_id",
+    "audio_down",
+    "tool_timeout_ms",
+    "conversation_idle_timeout_ms"
+  ]
+}

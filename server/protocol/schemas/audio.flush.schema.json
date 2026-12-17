@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinklet-agent.example/protocol/v1/audio.flush.schema.json",
+  "title": "audio.flush(server→client。再生キューを破棄させる)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "audio.flush"
+    }
+  },
+  "required": [
+    "type"
+  ]
+}

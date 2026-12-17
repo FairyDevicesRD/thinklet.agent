@@ -1,0 +1,37 @@
+{
+  "type": "hello",
+  "protocol_version": 1,
+  "device": {
+    "id": "aa:bb:cc:dd:ee:ff",
+    "type": "esp32",
+    "model": "AtomS3R+EchoBase",
+    "app_version": "0.1.0"
+  },
+  "audio": {
+    "codec": "opus",
+    "sample_rate": 24000,
+    "channels": 1
+  },
+  "capabilities": {
+    "video": "none",
+    "duplex": "half"
+  },
+  "tools": [
+    {
+      "name": "set_volume",
+      "description": "音量を0〜100%で設定する",
+      "remote": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "level"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+name: ci
+# 手動実行(workflow_dispatch)のみ。テストの CI は、利用者がソースから実行する方針のため、自動では動かさない。
+# 自動で動かすときは、下の push / pull_request のコメントを外す(workflow_dispatch は残してよい)。
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest

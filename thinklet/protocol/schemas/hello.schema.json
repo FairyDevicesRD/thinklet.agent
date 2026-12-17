@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinklet-agent.example/protocol/v1/hello.schema.json",
+  "title": "hello(client→server。接続直後に必ず最初に送る)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hello"
+    },
+    "protocol_version": {
+      "const": 1
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Device-Id ヘッダと一致させる"
+        },
+        "type": {
+          "enum": [
+            "thinklet",
+            "esp32"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "app_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "codec": {
+          "enum": [
+            "pcm16",
+            "opus"
+          ]
+        },
+        "sample_rate": {
+          "enum": [
+            16000,
+            24000
+          ]
+        },
+        "channels": {
+          "const": 1
+        },
+        "frame_ms": {
+          "enum": [
+            20,
+            40,
+            60
+          ],
+          "description": "opus のとき必須"
+        }
+      },
+      "required": [
+        "codec",
+        "sample_rate",
+        "channels"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "codec": {
+                "const": "opus"
+              }
+            },
+            "required": [
+              "codec"
+            ]
+          },
+          "then": {
+            "required": [
+              "frame_ms"
+            ]
+          }
+        }
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "video": {
+          "enum": [
+            "none",
+            "snapshot",
+            "stream"
+          ]
+        },
+        "duplex": {
+          "enum": [
+            "full",
+            "half"
+          ]
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "max_edge": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "required": [
+        "video",
+        "duplex"
+      ]
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "remote": {
+            "type": "boolean",
+            "default": false,
+            "description": "true のツールだけ、他のデバイスのエージェントから呼べる"
+          },
+          "image": {
+            "type": "boolean",
+            "default": false,
+            "description": "true のツールは、tool_result の前に 0x04 を 1 枚送る(take_snapshot は宣言なしでも image ツール)"
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "parameters"
+        ]
+      }
+    }
+  },
+  "required": [
+    "type",
+    "protocol_version",
+    "device",
+    "audio",
+    "capabilities",
+    "tools"
+  ]
+}

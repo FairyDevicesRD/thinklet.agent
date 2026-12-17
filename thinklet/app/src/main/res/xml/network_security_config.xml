@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- アプリ全体で、すべてのホストへの平文(cleartext)を許可する。接続先は server_url で決まり、設定では LAN 外への平文を防いでいない。ws:// は信頼できる LAN の中で使う前提(wss:// も使える) -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,31 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+.cache/
+compile_commands.json
+.esp-idf/
+.esp-idf-tools/
+idf_env.sh
+
+# 認証情報・個人の設定(サンプルのみコミットする)
+sdkconfig.defaults.local
+
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+.claude/worktrees/
+build-host/
+
+# 内部向け(ローカルにだけ置く。公開しない)
+CLAUDE.md
+docs/team-operations.md
+docs/findings.md
+
+# 公開しない設計資料(ローカルにだけ置く。1 つずつ列挙する。docs/ 全体は指定しない)
+docs/00-overview.md
+docs/05-risks-and-open-issues.md
+docs/06-esp32-firmware-design.md
+docs/07-demo-runthrough.md
+docs/.synced-from

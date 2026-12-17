@@ -1,0 +1,38 @@
+# このファイルを config/devices.yaml にコピーして書き換える(devices.yaml はコミットしない)。
+# THINKLET の local.properties.example、ESP32 の sdkconfig.defaults.local.example と、
+# id / token / group / 呼び名をそろえる。
+
+groups:
+  demo:
+    exclusive_conversation: true   # 同じグループで会話中のデバイスを1台に制限する
+    exclusive_policy: first        # first: 先に会話している方を優先し、後からは断る(error busy。既定)
+                                   # latest: 後から開始した方を優先し、先の会話は preempted で終える
+
+devices:
+  - id: thinklet-001
+    token: "change-me"
+    name: "シンクレット"            # list_devices / call_device_tool で使う呼び名(音声認識で聞き間違えにくいもの)
+    aliases: []
+    group: demo
+    persona: |
+      あなたは現場作業を支援する音声アシスタントです。簡潔に答えます。
+    video:
+      fps: 1
+      max_edge: 640               # ストリーム(0x03)の長辺の上限
+      snapshot_max_edge: 1280     # スナップショット(0x04)の長辺の上限
+      jpeg_quality: 70
+
+  - id: "aa:bb:cc:dd:ee:ff"       # ESP32(AtomS3R Cam + Atomic Echo Base。画面なし)。MACアドレス
+    token: "change-me-too"
+    name: "アトム"
+    aliases: ["エーテス", "ESP32"]
+    group: demo
+    persona: |
+      あなたはカメラ映像も見られる小型のアシスタントです。短く答えます。
+    video:
+      fps: 1
+      max_edge: 640               # AtomS3R Cam のセンサー(GC0308)は 640x480 まで
+      snapshot_max_edge: 640
+      jpeg_quality: 70
+    default_mode: half_duplex     # hello の capabilities.duplex が half のときの既定
+    downlink_lead_ms: 1000        # 下り音声を実時間よりどれだけ先行して送るか

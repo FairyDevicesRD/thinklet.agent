@@ -1,0 +1,19 @@
+menu "thinklet.agent.esp32"
+
+    config AGENT_WIFI_SSID
+        string "Wi-Fi SSID (2.4GHz)"
+        default ""
+
+    config AGENT_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config AGENT_SERVER_URL
+        string "Server URL"
+        default "ws://192.0.2.10:8080/v1/ws"
+
+    config AGENT_DEVICE_TOKEN
+        string "Device token"
+        default ""
+
+endmenu

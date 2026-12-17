@@ -1,0 +1,30 @@
+{
+  "key-config": [
+    {
+      "key-name": "center",
+      "key-event": "single-released",
+      "key-action": {
+        "action-type": "launch-app",
+        "action-param": {
+          "package-name": "ai.fd.thinklet.app.agent",
+          "class-name": "ai.fd.thinklet.app.agent.ui.MainActivity",
+          "action-name": "ai.fd.thinklet.app.agent.ACTION_CENTER_SINGLE",
+          "flags": ["FLAG_ACTIVITY_NEW_TASK"]
+        }
+      }
+    },
+    {
+      "key-name": "center",
+      "key-event": "long-released",
+      "key-action": {
+        "action-type": "launch-app",
+        "action-param": {
+          "package-name": "ai.fd.thinklet.app.agent",
+          "class-name": "ai.fd.thinklet.app.agent.ui.MainActivity",
+          "action-name": "ai.fd.thinklet.app.agent.ACTION_CENTER_LONG",
+          "flags": ["FLAG_ACTIVITY_NEW_TASK"]
+        }
+      }
+    }
+  ]
+}
