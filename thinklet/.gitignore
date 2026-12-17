@@ -1,7 +1,6 @@
 .gradle/
 build/
 *.iml
-.idea/
 captures/
 .externalNativeBuild/
 .cxx/
@@ -12,19 +11,6 @@ captures/
 local.properties
 agent_config.json
 
-.DS_Store
-.claude/settings.local.json
-.claude/worktrees/
-
-# 内部向けのファイル(ローカルには置くが、公開リポジトリには含めない)
-CLAUDE.md
-docs/team-operations.md
-docs/findings.md
-
 # 公開しない設計・記録の文書(ローカルにだけ置く)
-docs/00-overview.md
 docs/03-client-design.md
 docs/04-actuator-reference.md
-docs/05-risks-and-open-issues.md
-docs/07-demo-runthrough.md
-docs/.synced-from

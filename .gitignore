@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+.claude/worktrees/
+
+# 個人用の指示(CLAUDE.md の個人用の補足。公開しない)
+CLAUDE.local.md
+
+# 内部向けの共有文書(ローカルにだけ置く。公開しない。docs/ 全体は指定しない)
+/docs/00-overview.md
+/docs/05-risks-and-open-issues.md
+/docs/07-demo-runthrough.md
+/docs/team-operations.md
+/docs/findings.md
+/docs/.synced-from

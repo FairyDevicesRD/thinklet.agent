@@ -4,7 +4,6 @@ version = "0.1.0"
 description = "THINKLET / ESP32 クライアントと Gemini Live API をつなぐ対話サーバー"
 requires-python = ">=3.12"
 license = "MIT"
-license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{ name = "Fairy Devices" }]
 dependencies = [
@@ -17,8 +16,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/FairyDevicesRD/thinklet.agent.server"
-Issues = "https://github.com/FairyDevicesRD/thinklet.agent.server/issues"
+Homepage = "https://github.com/FairyDevicesRD/thinklet.agent"
+Issues = "https://github.com/FairyDevicesRD/thinklet.agent/issues"
 
 [dependency-groups]
 dev = [
