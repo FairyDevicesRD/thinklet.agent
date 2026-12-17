@@ -1,6 +1,0 @@
-{
-  "type": "error",
-  "code": "busy",
-  "message": "Another device in the group is in a conversation",
-  "fatal": false
-}

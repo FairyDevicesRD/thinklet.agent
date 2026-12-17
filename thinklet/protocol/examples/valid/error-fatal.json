@@ -1,6 +1,0 @@
-{
-  "type": "error",
-  "code": "bad_request",
-  "message": "device id mismatch",
-  "fatal": true
-}

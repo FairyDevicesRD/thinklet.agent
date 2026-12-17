@@ -24,7 +24,7 @@ pytestmark = pytest.mark.skipif(
     not (ROOT / "scripts" / "mock_assets" / "manifest.json").is_file(),
     reason="先に scripts/make_mock_assets.py を実行(macOS の say と ffmpeg が必要)",
 )
-PROTOCOL = ROOT / "protocol"
+PROTOCOL = ROOT.parent / "protocol"
 
 _spec = importlib.util.spec_from_file_location("mock_server", ROOT / "scripts" / "mock_server.py")
 mock_server = importlib.util.module_from_spec(_spec)

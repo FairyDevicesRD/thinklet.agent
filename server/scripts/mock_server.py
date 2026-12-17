@@ -59,7 +59,7 @@ from websockets.asyncio.server import ServerConnection, serve
 from websockets.exceptions import ConnectionClosed
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT / "protocol"
+PROTOCOL = ROOT.parent / "protocol"
 ASSETS = Path(__file__).resolve().parent / "mock_assets"
 
 log = logging.getLogger("mock")

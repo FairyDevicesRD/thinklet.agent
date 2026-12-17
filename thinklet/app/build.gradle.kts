@@ -70,7 +70,7 @@ android {
 
 // golden JSON(protocol/examples/)のパスを、ユニットテストに渡す
 tasks.withType<Test>().configureEach {
-    systemProperty("protocol.dir", rootProject.file("protocol").path)
+    systemProperty("protocol.dir", rootProject.file("../protocol").path)
 }
 
 dependencies {

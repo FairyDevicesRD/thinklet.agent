@@ -2,7 +2,7 @@
 
 - `01-protocol.md` — プロトコル仕様(**人が読む正本**)
 - `schemas/*.schema.json` — テキストフレーム(JSON)の JSON Schema(Draft 2020-12)。メッセージの `type` ごとに1ファイル
-- `examples/valid/*.json` — 正しいメッセージの例(**golden JSON**)。3つのリポジトリのテストで共通に使う
+- `examples/valid/*.json` — 正しいメッセージの例(**golden JSON**)。`server/`・`thinklet/`・`esp32/` のテストで共通に使う
 - `examples/invalid/*.json` — スキーマに通ってはいけない例
 - `PROTOCOL_REVISION` — リビジョン(現在 `1.0-rev4`)
 
@@ -19,10 +19,11 @@
 
 ## 変更のしかた
 
-1. **このリポジトリ(`thinklet.agent.server`)で**、`01-protocol.md` を変更する。
-2. `schemas/` と `examples/`(valid と invalid)を更新する。
-3. `PROTOCOL_REVISION` を上げる(`src/thinklet_agent_server/main.py` の `PROTOCOL_REVISION` も同じ値にする)。
-4. `uv run pytest` を通す。
-5. `thinklet.app.agent` と `thinklet.agent.esp32` の各リポジトリで、`protocol/` をこのリポジトリの内容に同期する(各リポジトリの同期用のスクリプトを使う)。
+`protocol/` はこのリポジトリに 1 つだけある。変更は、`server/`・`thinklet/`・`esp32/` の変更と合わせて、1 つの PR にまとめる。
 
-各リポジトリのテストで、`examples/valid/` の golden JSON を読み込み、メッセージの組み立てと解析の往復を確認する。
+1. `01-protocol.md` を変更する。
+2. `schemas/` と `examples/`(valid と invalid)を更新する。
+3. `PROTOCOL_REVISION` を上げる(`server/src/thinklet_agent_server/main.py` の `PROTOCOL_REVISION` も同じ値にする)。
+4. 3 つのテストを通す(`server/` は `uv run pytest`、`thinklet/` は `./gradlew test`、`esp32/` は `scripts/host_test.sh`)。
+
+各テストで、`examples/valid/` の golden JSON を読み込み、メッセージの組み立てと解析の往復を確認する。

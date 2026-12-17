@@ -1,7 +1,7 @@
 # WebSocket プロトコル仕様 v1
 
-`thinklet.app.agent`(THINKLET)、`thinklet.agent.esp32`(ESP32)と `thinklet.agent.server`(サーバー)の間の通信仕様。
-**この文書が正**であり、全リポジトリに同一内容を置く。変更時は全リポジトリを更新する。
+`thinklet/`(THINKLET)、`esp32/`(ESP32)と `server/`(サーバー)の間の通信仕様。
+**この文書が正**であり、このリポジトリの `protocol/` に 1 つだけ置く。変更時は 3 つの実装とテストを合わせて更新する。
 
 - ステータス: ドラフト(1.0-rev4。`PROTOCOL_REVISION` を参照)
   - 改訂1: ESP32クライアント対応、Opus、会話モード、能力宣言を追加

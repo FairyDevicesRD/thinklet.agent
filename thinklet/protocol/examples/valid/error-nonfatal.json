@@ -1,6 +1,0 @@
-{
-  "type": "error",
-  "code": "live_unavailable",
-  "message": "Gemini session failed",
-  "fatal": false
-}

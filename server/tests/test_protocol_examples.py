@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 
 from thinklet_agent_server.main import PROTOCOL_REVISION
 
-PROTOCOL = Path(__file__).resolve().parents[1] / "protocol"
+PROTOCOL = Path(__file__).resolve().parents[2] / "protocol"
 
 
 def _load_schemas() -> dict[str, Draft202012Validator]:

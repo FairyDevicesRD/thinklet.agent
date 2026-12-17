@@ -62,7 +62,7 @@ add_executable(host_test
   ${MAIN_DIR}/input/button_mapping.cc)
 target_include_directories(host_test PRIVATE ${MAIN_DIR} ${cjson_SOURCE_DIR})
 target_compile_definitions(host_test PRIVATE
-  PROTOCOL_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../protocol/examples")
+  PROTOCOL_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../protocol/examples")
 target_link_libraries(host_test GTest::gtest_main cjson)
 include(GoogleTest)
 gtest_discover_tests(host_test)

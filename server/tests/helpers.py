@@ -15,7 +15,7 @@ from thinklet_agent_server.main import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE_DEVICES = ROOT / "config" / "devices.example.yaml"
-PROTOCOL = ROOT / "protocol"
+PROTOCOL = ROOT.parent / "protocol"
 
 THINKLET = "thinklet-001"
 ESP32 = "aa:bb:cc:dd:ee:ff"
