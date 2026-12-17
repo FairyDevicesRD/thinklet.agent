@@ -17,7 +17,7 @@ THINKLET / ESP32 の AI 対話エージェントシステムのモノレポ。�
 
 - server: `uv sync` / `uv run ruff check .` / `uv run ruff format --check .` / `uv run pytest` / `uv run python scripts/demo_check.py`
 - thinklet: `./gradlew spotlessApply` / `./gradlew spotlessCheck test lint` / `./gradlew assembleDebug`
-- esp32: `scripts/host_test.sh`(ESP-IDF 不要)/ `scripts/idf.sh build`(初回は `bash scripts/setup_esp_idf.sh` と `set-target`。手順は `esp32/README.md`)
+- esp32: `esp32/scripts/host_test.sh`(ESP-IDF 不要)/ `esp32/scripts/idf.sh build`(初回は `bash esp32/scripts/setup_esp_idf.sh` と `set-target`。手順は `esp32/README.md`)
 - Gemini なしで、クライアント(THINKLET・ESP32)を試す: `server/` で `uv run python scripts/mock_server.py --port 8080`(`server/docs/mock-server.md`)
 
 ## プロトコルを変えるとき(3 つに波及する)
