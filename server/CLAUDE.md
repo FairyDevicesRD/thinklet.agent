@@ -7,4 +7,5 @@ FastAPI のサーバー。デバイスと WebSocket(`/v1/ws`)でつなぎ、Gemi
 - 認証は ADC。API キーは使わない。`devices.yaml` と `.env` はコミットしない(サンプルは `config/devices.example.yaml`、`.env.example`)。
 - `ROOT` は `server/`、`protocol/` は `ROOT.parent / "protocol"`。ruff は `spikes/` を除外する。
 - Gemini の挙動は、`spikes/gemini-live/README.md` の実測が前提。
+- 設計書は `../docs/02-server-design.md`(セッション、Gemini Live、ツールの橋渡し、デバイス間操作)。プロトコルは `../docs/01-protocol.md`。
 - コードの構成は、`README.md` の「ディレクトリ」を参照。運用は `docs/runbook.md`、モックは `docs/mock-server.md`。

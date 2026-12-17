@@ -23,7 +23,7 @@ flowchart LR
 
 ## Where to start
 
-1. **Server**: see "Getting started" in [`server/README.en.md`](server/README.en.md). A mock server lets you try it without Gemini.
+1. **Server**: see "Quick start" in [`server/README.en.md`](server/README.en.md). A mock server lets you try it without Gemini.
 2. **THINKLET**: see [`thinklet/README.en.md`](thinklet/README.en.md). Set the server URL and a device token.
 3. **ESP32** (optional): see [`esp32/README.en.md`](esp32/README.en.md).
 
