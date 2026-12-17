@@ -6,7 +6,7 @@
 話しかけると答え、「音量を下げて」「写真を撮って」でデバイスを操作し、「アトムの音量を下げて」のように**別のデバイスのエージェントを介して、離れたデバイスを操作**できます。
 
 - 音声から音声への対話(Gemini Live API。Vertex AI + ADC)。ユーザーが話しかけて割り込める
-- **種類の違うデバイスを、同じサーバー・同じプロトコルで**: THINKLET(Android、全二重、映像つき)と ESP32(AtomS3R Cam。Opus、半二重、音声と映像)
+- **種類の違うデバイスを、同じサーバー・同じプロトコルで**: THINKLET(Android 8.1 相当、全二重、映像つき)と ESP32(AtomS3R Cam。Opus、半二重、音声と映像)
 - **デバイス間操作**: あるデバイスのエージェントが、同じグループの別のデバイスのツールを呼ぶ(権限・オンライン状態・同時会話をサーバーが管理。同じグループで会話できるのは1台で、既定は先に会話している方を優先し、後からは断る(`exclusive_policy`))
 - カメラ映像を見て答える(連続映像で文脈をつくり、「いま撮って」はスナップショットで最新を渡す)
 - 10 分を超える会話も、再接続(セッション再開)で続く
@@ -25,7 +25,7 @@
 ```mermaid
 flowchart LR
   subgraph Clients[クライアント]
-    T["THINKLET<br/>(Android: マイク・スピーカー・カメラ)"]
+    T["THINKLET<br/>(Android 8.1 相当: マイク・スピーカー・カメラ)"]
     E["ESP32<br/>(AtomS3R Cam + Echo Base: Opus・半二重)"]
   end
   subgraph Server["server/(このディレクトリ)"]
@@ -54,7 +54,7 @@ flowchart LR
 |---|---|
 | `server/`(このディレクトリ) | サーバー本体 |
 | [`protocol/`](../protocol/) | **プロトコルの正本**(3 つが共有する) |
-| [`thinklet/`](../thinklet/) | THINKLET(Android)のクライアントアプリ |
+| [`thinklet/`](../thinklet/) | THINKLET(Android 8.1 相当)のクライアントアプリ |
 | [`esp32/`](../esp32/) | ESP32(AtomS3R Cam + Atomic Echo Base)のファームウェア |
 
 - **プロトコル**(WebSocket。テキストの JSON と、種別つきのバイナリフレーム)の正本は、ルートの [`docs/01-protocol.md`](../docs/01-protocol.md)(JSON Schema と、検証用の golden JSON は、[`protocol/`](../protocol/))。リビジョンは `protocol/PROTOCOL_REVISION`(現在 1.0-rev4)。変更するときは、3 つの実装とテストを合わせて、1 つの PR にまとめる(手順は [`protocol/README.md`](../protocol/README.md))。
@@ -194,7 +194,7 @@ config/                    devices.example.yaml
 
 ## 関連
 
-- [`thinklet/`](../thinklet/) — THINKLET アプリ(Android)
+- [`thinklet/`](../thinklet/) — THINKLET アプリ(Android 8.1 相当)
 - [`esp32/`](../esp32/) — ESP32 ファームウェア(AtomS3R Cam + Atomic Echo Base)
 - [ルートの README](../README.md) — 全体の説明
 

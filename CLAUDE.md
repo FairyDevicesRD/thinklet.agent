@@ -8,7 +8,7 @@ THINKLET / ESP32 の AI 対話エージェントシステムのモノレポ。�
 |---|---|---|
 | `protocol/` | WebSocket プロトコルの JSON Schema と golden JSON(仕様の正本は `docs/01-protocol.md`) | JSON |
 | `server/` | サーバー(FastAPI、Gemini Live、モックサーバー) | Python 3.12+、uv、ruff、pytest |
-| `thinklet/` | THINKLET(Android 8.1)のクライアントアプリ | Kotlin、Gradle、Hilt、spotless + ktfmt |
+| `thinklet/` | THINKLET(Android 8.1 相当)のクライアントアプリ | Kotlin、Gradle、Hilt、spotless + ktfmt |
 | `esp32/` | ESP32-S3(AtomS3R Cam + Atomic Echo Base)のファームウェア | ESP-IDF v5.5.3、C++、GoogleTest |
 
 作業するディレクトリの `CLAUDE.md` と `README.md` も読む。設計書は `docs/`(索引は `docs/README.md`。全体は `00-overview.md`、プロトコルは `01-protocol.md`)。コマンドは、そのディレクトリで実行する。全体の説明は `README.md`、脆弱性の報告と運用上の注意は `SECURITY.md`。

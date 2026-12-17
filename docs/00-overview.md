@@ -33,7 +33,7 @@ THINKLET を音声・映像のインターフェースとする、AI 対話エ�
 
 | クライアント | 入力 | 備考 |
 |---|---|---|
-| THINKLET(`thinklet/`) | 音声 + 映像(ストリーム、スナップショット) | PCM、全二重、常時接続。呼び名「シンクレット」 |
+| THINKLET(`thinklet/`) | 音声 + 映像(ストリーム、スナップショット) | PCM、全二重、常時接続。呼び名「シンクレット」。OS は Fairy OS(AOSP ベース、Android アプリと互換。Android 8.1 相当) |
 | AtomS3R Cam + Atomic Echo Base(`esp32/`) | 音声 + 映像(ストリーム、スナップショット。センサー GC0308 のため**最大 640x480**。画面なし) | Opus、半二重、外付けボタン 1 つ(HY2.0 の G2)、常時接続。呼び名「アトム」 |
 
 呼び名は、サーバーの `devices.yaml` の `name` と `aliases` で決める。

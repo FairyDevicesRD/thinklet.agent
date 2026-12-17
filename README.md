@@ -10,7 +10,7 @@
 | ディレクトリ | 内容 | スタック |
 | --- | --- | --- |
 | [`server/`](server/) | 対話サーバー(Gemini Live との仲立ち、デバイス間操作の管理、モックサーバー) | Python、FastAPI、uv |
-| [`thinklet/`](thinklet/) | THINKLET(画面のない首掛けの Android 端末)のクライアントアプリ | Kotlin、Jetpack Compose、Hilt |
+| [`thinklet/`](thinklet/) | THINKLET(画面のない首掛け端末。AOSP ベースの Fairy OS で、Android アプリと互換。Android 8.1 相当)のクライアントアプリ | Kotlin、Jetpack Compose、Hilt |
 | [`esp32/`](esp32/) | ESP32-S3(M5Stack AtomS3R Cam + Atomic Echo Base)のクライアントファームウェア | ESP-IDF、C++ |
 | [`protocol/`](protocol/) | 3 つの間の WebSocket プロトコルの JSON Schema と golden JSON(仕様の正本は [`docs/01-protocol.md`](docs/01-protocol.md)) | JSON |
 

@@ -44,7 +44,7 @@ adb -s <シリアル> shell pm grant ai.fd.thinklet.app.agent android.permission
 adb -s <シリアル> shell pm grant ai.fd.thinklet.app.agent android.permission.CAMERA
 ```
 
-- `POST_NOTIFICATIONS` は、Android 13 以降の権限。THINKLET(Android 8.1)では、付与しない(`pm grant` が `Unknown permission` で失敗する)。
+- `POST_NOTIFICATIONS` は、Android 13 以降の権限。THINKLET(Android 8.1 相当)では、付与しない(`pm grant` が `Unknown permission` で失敗する)。
 - 付与できたかの確認: `adb shell dumpsys package ai.fd.thinklet.app.agent | grep granted=true`。
 
 ## 4. 起動と終了

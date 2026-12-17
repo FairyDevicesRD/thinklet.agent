@@ -4,7 +4,7 @@
 
 M5Stack **AtomS3R Cam + Atomic Echo Base** で動く、**音声と映像の AI 対話エージェント**のクライアントファームウェア(ESP-IDF v5.5.3、C++)。
 ボタンを押して話しかけると、[`server/`](../server/) を通して Gemini Live と日本語で会話する。会話中は、カメラの映像をサーバーへ送り、「いま見えているものを教えて」のように、見たものについて聞ける。
-THINKLET(画面のない首掛けの Android デバイス)と同じサーバー・同じプロトコルで動き、**デバイス間操作**(別のデバイスのエージェントが、この端末の音量などを操作する)にも対応する。
+THINKLET(画面のない首掛けデバイス。AOSP ベースの Fairy OS で、Android アプリと互換。Android 8.1 相当)と同じサーバー・同じプロトコルで動き、**デバイス間操作**(別のデバイスのエージェントが、この端末の音量などを操作する)にも対応する。
 
 - **画面はない**。状態は、効果音で知らせる。
 - 半二重(エージェントが話している間は、マイクを止める)。話している途中は、ボタンの単押しで割り込める。
@@ -60,7 +60,7 @@ Grove LED Button(Red)を Grove ケーブルでつなぐと、ボタンの信号�
 ## 全体の構成
 
 ```text
-   THINKLET (Android)          AtomS3R Cam + Echo Base (esp32/)
+   THINKLET (Android 8.1 equivalent)          AtomS3R Cam + Echo Base (esp32/)
    thinklet/                          esp32/
           │  WebSocket (JSON + Opus)        │  WebSocket (JSON + Opus 24kHz + JPEG)
           └──────────────┬──────────────────┘
@@ -74,7 +74,7 @@ Grove LED Button(Red)を Grove ケーブルでつなぐと、ボタンの信号�
 | ディレクトリ | 役割 |
 | --- | --- |
 | `esp32/`(このファームウェア) | ESP32(AtomS3R Cam + Echo Base)のクライアントファームウェア |
-| [`thinklet/`](../thinklet/) | THINKLET(Android)のクライアントアプリ |
+| [`thinklet/`](../thinklet/) | THINKLET(Android 8.1 相当)のクライアントアプリ |
 | [`server/`](../server/) | 中継サーバー。Gemini Live との接続、ツールの橋渡し、デバイス間操作 |
 | [`protocol/`](../protocol/) | プロトコルの正本(3 つが共有する) |
 

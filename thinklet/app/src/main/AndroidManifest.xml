@@ -10,7 +10,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
-    <!-- Android 13 以降の権限。THINKLET(Android 8.1)では不要で、pm grant の対象にしない -->
+    <!-- Android 13 以降の権限。THINKLET(Android 8.1 相当)では不要で、pm grant の対象にしない -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />

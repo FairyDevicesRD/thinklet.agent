@@ -93,7 +93,7 @@ SDK のソース(`sdk-led` の sources.jar)と、THINKLET 向けのカメラ録�
 - 画面のない THINKLET でも、scrcpy で開発・デモの画面を出せる(`03-client-design.md` §8.3)。
 
 ### 7.3 ローカル TTS(Josee TTS)
-`FairyDevicesRD/droid.josee.tts` の README(GitHub の公開ページ)の内容と、THINKLET(THINKLET_LC01 / Android 8.1)の実機での確認結果。**ライブラリではなく、Android の TextToSpeech エンジンのアプリ**。
+`FairyDevicesRD/droid.josee.tts` の README(GitHub の公開ページ)の内容と、THINKLET(THINKLET_LC01 / Android 8.1 相当)の実機での確認結果。**ライブラリではなく、Android の TextToSpeech エンジンのアプリ**。
 
 | 項目 | 内容 |
 |---|---|

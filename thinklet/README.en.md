@@ -8,7 +8,7 @@ Press the button on the neck-worn THINKLET and talk. Through [`server/`](../serv
 
 THINKLET has no screen, so the app tells the wearer what is happening with **sound cues, spoken prompts (in Japanese) and the camera LED**. If you connect the device over USB and mirror it with scrcpy, a **demo screen** shows the state, captions, the frame sent to the AI, and a tool log. It is meant for developers and demonstrations.
 
-- Package: `ai.fd.thinklet.app.agent`. Kotlin, Jetpack Compose, Hilt, minSdk 27 (THINKLET runs Android 8.1).
+- Package: `ai.fd.thinklet.app.agent`. Kotlin, Jetpack Compose, Hilt, minSdk 27 (THINKLET runs an AOSP-based Fairy OS, Android-app compatible, Android 8.1 equivalent).
 - Communication: a persistent WebSocket connection to [`server/`](../server/). The specification is in [`docs/01-protocol.md`](../docs/01-protocol.md).
 - Status: the main features (connection, conversation, buttons, tools, camera, sound cues and spoken prompts, demo screen, configuration, cross-device control) are implemented and have been tested end to end on a real THINKLET with a real server.
 
@@ -60,7 +60,7 @@ flowchart LR
 
 ## Requirements
 
-- A **THINKLET** (Android 8.1) and a USB cable. `adb` must work.
+- A **THINKLET** (Android 8.1 equivalent) and a USB cable. `adb` must work.
 - **Build environment**: JDK 17 and the Android SDK (`compileSdk` 36). To show the demo screen on your PC you also need [scrcpy](https://github.com/Genymobile/scrcpy).
 - **Server**: run [`server/`](../server/) (see "Overall architecture" below) on a network the THINKLET can reach. The `device_id` and `device_token` in the server's `devices.yaml` must match this app's settings (see below).
 - **THINKLET SDK access**: `ai.fd.thinklet:sdk-audio` and `sdk-led` are distributed through GitHub Packages. Create a GitHub token with the `read:packages` scope and put it in `local.properties` as `USERNAME` and `TOKEN` (or set environment variables with the same names).
@@ -104,7 +104,7 @@ The three programs in this repository (`thinklet.agent`) make up one system. Eve
 
 | Directory | Role |
 | --- | --- |
-| [`thinklet/`](.) (this app) | The client app for THINKLET (Android 8.1, no screen) |
+| [`thinklet/`](.) (this app) | The client app for THINKLET (Android 8.1 equivalent, no screen) |
 | [`server/`](../server/) | The server. It connects to Gemini Live, relays cross-device operations, and includes a mock server that works without Gemini. |
 | [`esp32/`](../esp32/) | The client for ESP32 (AtomS3R Cam + Atomic Echo Base; no screen, one external button) |
 | [`protocol/`](../protocol/) | The canonical protocol definition shared by all three. The current revision is in `protocol/PROTOCOL_REVISION`. |

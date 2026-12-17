@@ -11,7 +11,7 @@
 画面がないので、装着者には**効果音・日本語の音声案内・カメラ LED**で状態を伝える。USB でつないで scrcpy でミラーリングすると、
 開発者やデモ展示向けの**デモ表示**(状態、字幕、AI に送った映像、ツールのログ)が見える。
 
-- パッケージ: `ai.fd.thinklet.app.agent`、Kotlin、Jetpack Compose、Hilt、minSdk 27(THINKLET は Android 8.1)
+- パッケージ: `ai.fd.thinklet.app.agent`、Kotlin、Jetpack Compose、Hilt、minSdk 27(THINKLET の OS は、AOSP ベースの Fairy OS で、Android アプリと互換。Android 8.1 相当)
 - 通信: [`server/`](../server/) と WebSocket(常時接続)。仕様は [`docs/01-protocol.md`](../docs/01-protocol.md)
 - 状態: 主な機能(接続、会話、ボタン、ツール、カメラ、通知・音声案内、デモ表示、設定、デバイス間操作)は実装済みで、実機(THINKLET)と実サーバーで通し確認をしている
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ## 必要なもの
 
-- **THINKLET**(Android 8.1)と、USB ケーブル。`adb` が使えること。
+- **THINKLET**(Android 8.1 相当)と、USB ケーブル。`adb` が使えること。
 - **ビルド環境**: JDK 17、Android SDK(`compileSdk` 36)。デモ表示を PC に映すなら [scrcpy](https://github.com/Genymobile/scrcpy)。
 - **サーバー**: [`server/`](../server/)(下の「全体の構成」)を、THINKLET から届くネットワークで動かす。サーバーの `devices.yaml` の `device_id` / `device_token` を、このアプリの設定(下記)と合わせる。
 - **THINKLET SDK の取得**: `ai.fd.thinklet:sdk-audio` / `sdk-led` は GitHub Packages で配布されている。`read:packages` 権限の GitHub のトークンを用意し、`local.properties` の `USERNAME` と `TOKEN`(または、同じ名前の環境変数)に書く。
@@ -107,7 +107,7 @@ scrcpy                                           # デモ表示を、PC に映�
 
 | ディレクトリ | 役割 |
 | --- | --- |
-| [`thinklet/`](.)(このアプリ) | THINKLET(Android 8.1、画面なし)のクライアントアプリ |
+| [`thinklet/`](.)(このアプリ) | THINKLET(Android 8.1 相当、画面なし)のクライアントアプリ |
 | [`server/`](../server/) | サーバー。Gemini Live との接続、デバイス間操作の中継、Gemini を使わないモックサーバー |
 | [`esp32/`](../esp32/) | ESP32(AtomS3R Cam + Atomic Echo Base。画面なし、外付けボタン 1 つ)のクライアント |
 | [`protocol/`](../protocol/) | プロトコルの正本(3 つが共有する)。現在のリビジョンは `protocol/PROTOCOL_REVISION` |

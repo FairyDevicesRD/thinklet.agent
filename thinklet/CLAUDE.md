@@ -1,6 +1,6 @@
 # thinklet/
 
-THINKLET(Android 8.1、画面なし)のクライアントアプリ。ルートの `CLAUDE.md` も読む。
+THINKLET(Android 8.1 相当、画面なし)のクライアントアプリ。ルートの `CLAUDE.md` も読む。
 
 - THINKLET SDK は GitHub Packages にある。`local.properties`(`USERNAME` / `TOKEN`)か、環境変数が要る(`local.properties.example` を参照)。`spotlessCheck` は SDK を取得しない。
 - 層は `ui/` → `domain/` → `data/`。依存性の注入は Hilt(`di/`)。状態機械(`domain/statemachine/`)は、副作用を持たない純粋な関数で、実行は `AgentController`(`data/service/`)が行う。
