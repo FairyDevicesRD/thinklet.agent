@@ -197,7 +197,7 @@ Mac、THINKLET、ESP32 の3台を、**同じスマホのテザリング**に接�
 
 ### 8.3 thinklet(THINKLET)
 
-THINKLET 側の設定は、`thinklet/docs/06-operations.md` に従う。サーバーに必要なのは、次の2つ: 接続先 `ws://<IP>:8081/v1/ws`(`agent_config.json`)と、`Device-Id` / `token`(変わらない)。
+THINKLET 側の設定は、`thinklet/docs/operations.md` に従う。サーバーに必要なのは、次の2つ: 接続先 `ws://<IP>:8081/v1/ws`(`agent_config.json`)と、`Device-Id` / `token`(変わらない)。
 
 1. THINKLET の Wi-Fi を、テザリングに切り替える(`adb` で)。
 2. `agent_config.json` の接続先を `<IP>` に更新して、`adb push` する。

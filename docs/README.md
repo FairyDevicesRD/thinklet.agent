@@ -11,4 +11,4 @@
 | [`04-actuator-reference.md`](04-actuator-reference.md) | 参考にした別のアプリ(Actuator)の実装の整理 |
 | [`05-esp32-firmware-design.md`](05-esp32-firmware-design.md) | ESP32 ファームウェア(`esp32/`)の設計 |
 
-- 運用手順書: [`../server/docs/runbook.md`](../server/docs/runbook.md)、[`../thinklet/docs/06-operations.md`](../thinklet/docs/06-operations.md)、[`../esp32/docs/demo-runbook.md`](../esp32/docs/demo-runbook.md)。
+- 運用手順書: [`../server/docs/runbook.md`](../server/docs/runbook.md)、[`../thinklet/docs/operations.md`](../thinklet/docs/operations.md)、[`../esp32/docs/demo-runbook.md`](../esp32/docs/demo-runbook.md)。

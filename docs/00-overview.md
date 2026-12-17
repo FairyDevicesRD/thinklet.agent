@@ -15,7 +15,7 @@ THINKLET を音声・映像のインターフェースとする、AI 対話エ�
 | `04-actuator-reference.md` | Actuator(別のリポジトリ)から流用した知見 | `thinklet/` |
 | `05-esp32-firmware-design.md` | ESP32 ファームウェア設計(xiaozhi-esp32 の調査結果を含む) | `esp32/` |
 
-運用手順書は、`server/docs/runbook.md`、`thinklet/docs/06-operations.md`、`esp32/docs/demo-runbook.md`。
+運用手順書は、`server/docs/runbook.md`、`thinklet/docs/operations.md`、`esp32/docs/demo-runbook.md`。
 
 プロトコルを変更するときは、`protocol/` を正として、3 つのディレクトリを同じ変更でそろえる。
 

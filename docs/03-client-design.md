@@ -2,7 +2,7 @@
 
 > `thinklet/`(THINKLET クライアントアプリ)の設計書。実装を読む人、改造・貢献する人向け。
 >
-> 関連文書: 全体像は [`00-overview.md`](00-overview.md)、通信仕様は [`01-protocol.md`](01-protocol.md)、別プロダクトの Actuator アプリから参考にした点と THINKLET 固有の参考情報は [`04-actuator-reference.md`](04-actuator-reference.md)、構築と運用の手順は [`../thinklet/docs/06-operations.md`](../thinklet/docs/06-operations.md)。
+> 関連文書: 全体像は [`00-overview.md`](00-overview.md)、通信仕様は [`01-protocol.md`](01-protocol.md)、別プロダクトの Actuator アプリから参考にした点と THINKLET 固有の参考情報は [`04-actuator-reference.md`](04-actuator-reference.md)、構築と運用の手順は [`../thinklet/docs/operations.md`](../thinklet/docs/operations.md)。
 
 THINKLET 上で動くクライアントアプリ。音声・映像の入出力、ボタン制御、サーバー通信、端末操作ツールの実行を行う。
 

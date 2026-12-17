@@ -52,7 +52,7 @@ Apache License 2.0: <https://www.apache.org/licenses/LICENSE-2.0>
 ## 3. 実行時に使う、別のアプリ(このリポジトリには含まれない): Josee TTS
 
 日本語の音声案内には、オフラインの Text-to-Speech エンジン **Josee TTS**(`FairyDevicesRD/droid.josee.tts`、Android の
-`TextToSpeech` エンジンのアプリ)を、**別に**端末へ入れて使う(導入手順は `docs/06-operations.md` の §7)。
+`TextToSpeech` エンジンのアプリ)を、**別に**端末へ入れて使う(導入手順は `docs/operations.md` の §7)。
 エンジンの APK(約 82MB)は、**このリポジトリに含めていない**。入っていなくても、本アプリは動く(効果音だけになる)。
 
 Josee TTS が内部で使っているソフトウェアと、その帰属表示(Josee TTS の README による)。**利用者・配布先に、帰属表示が必要**。

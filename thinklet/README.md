@@ -83,20 +83,20 @@ scrcpy                                           # デモ表示を、PC に映�
 ```
 
 - 接続先のサーバーは、[`server/`](../server/)(本物のサーバーと、Gemini なしで開発できるモックサーバー)。
-- 日本語の音声案内には、Josee TTS(別のアプリ)を入れる。APK は、このリポジトリに入れていない。導入手順は [`docs/06-operations.md`](docs/06-operations.md) の §7。
-- 導入、権限、設定、ボタンの割り当て(`key_config.json`。`key_config.example.json` の使い方は §5)、録画の取り出し、ネットワークの切り替え、トラブルシューティング、使う前のチェックリストは、[`docs/06-operations.md`](docs/06-operations.md)。
+- 日本語の音声案内には、Josee TTS(別のアプリ)を入れる。APK は、このリポジトリに入れていない。導入手順は [`docs/operations.md`](docs/operations.md) の §7。
+- 導入、権限、設定、ボタンの割り当て(`key_config.json`。`key_config.example.json` の使い方は §5)、録画の取り出し、ネットワークの切り替え、トラブルシューティング、使う前のチェックリストは、[`docs/operations.md`](docs/operations.md)。
 - 録画と写真の取り出し: `./scripts/pull-media.sh`。録画の音声を切るときは、`agent_config.json` に `"recording": {"audio": false}`。
 
 ## テスト
 
 - ローカルのテスト **296 件**(`./gradlew test`)。状態機械の遷移表、プロトコルのメッセージ(golden JSON)、`MockWebServer` を使った WebSocket(再接続・認証・ping)、`AgentController`(偽の接続・マイク・再生・カメラで、会話の開始・中断・終了、ツール、音声案内、デモ表示への通知)、設定、デモ表示の内容など。
-- 実機(THINKLET)での確認の手順は、[`docs/06-operations.md`](docs/06-operations.md)。
+- 実機(THINKLET)での確認の手順は、[`docs/operations.md`](docs/operations.md)。
 
 ## ドキュメント
 
 | 資料                                                 | 内容                                                                                                       |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [`docs/06-operations.md`](docs/06-operations.md)     | 運用メモ(導入、権限、設定、録画の取り出し、ネットワークの切り替え、トラブルシューティング、チェックリスト) |
+| [`docs/operations.md`](docs/operations.md)     | 運用メモ(導入、権限、設定、録画の取り出し、ネットワークの切り替え、トラブルシューティング、チェックリスト) |
 | [`docs/01-protocol.md`](../docs/01-protocol.md) | WebSocket プロトコル仕様(ルートの `protocol/` が正本)                                                      |
 
 第三者のソフトウェアの帰属表示は [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

@@ -80,20 +80,20 @@ scrcpy                                           # mirror the demo screen to you
 ```
 
 - The app connects to [`server/`](../server/), either the real server or the mock server, which lets you develop without Gemini.
-- For the spoken prompts, install Josee TTS (a separate app). Its APK is not included in this repository. Installation steps are in section 7 of [`docs/06-operations.md`](docs/06-operations.md) (Japanese).
-- [`docs/06-operations.md`](docs/06-operations.md) (Japanese) also covers installation, permissions, configuration, button assignment (`key_config.json`; section 5 explains how to use `key_config.example.json`), retrieving recordings, switching networks, troubleshooting, and a pre-use checklist.
+- For the spoken prompts, install Josee TTS (a separate app). Its APK is not included in this repository. Installation steps are in section 7 of [`docs/operations.md`](docs/operations.md) (Japanese).
+- [`docs/operations.md`](docs/operations.md) (Japanese) also covers installation, permissions, configuration, button assignment (`key_config.json`; section 5 explains how to use `key_config.example.json`), retrieving recordings, switching networks, troubleshooting, and a pre-use checklist.
 - Retrieve recordings and photos with `./scripts/pull-media.sh`. To turn off audio in recordings, set `"recording": {"audio": false}` in `agent_config.json`.
 
 ## Tests
 
 - **296** local tests (`./gradlew test`). They cover the state-machine transition table, protocol messages (golden JSON), the WebSocket client with `MockWebServer` (reconnection, authentication, ping), `AgentController` (with fake connection, microphone, playback and camera: starting, interrupting and ending a conversation, tools, spoken prompts, notifications to the demo screen), configuration, and the demo screen content.
-- Steps for testing on a real THINKLET are in [`docs/06-operations.md`](docs/06-operations.md) (Japanese).
+- Steps for testing on a real THINKLET are in [`docs/operations.md`](docs/operations.md) (Japanese).
 
 ## Documentation
 
 | Document                                                        | Contents                                                                                                                          |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [`docs/06-operations.md`](docs/06-operations.md) (Japanese)     | Operations notes: installation, permissions, configuration, retrieving recordings, switching networks, troubleshooting, checklist |
+| [`docs/operations.md`](docs/operations.md) (Japanese)     | Operations notes: installation, permissions, configuration, retrieving recordings, switching networks, troubleshooting, checklist |
 | [`docs/01-protocol.md`](../docs/01-protocol.md) (Japanese) | WebSocket protocol specification (the canonical copy is the root `protocol/`)                                                     |
 
 Attributions for third-party software are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

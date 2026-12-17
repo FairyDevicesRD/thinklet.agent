@@ -2,7 +2,7 @@
 
 > `thinklet/` が、別プロダクトの Actuator アプリ(`thinklet.app.actuator`。このモノレポには含まれない)から参考にした点と、THINKLET 固有の参考情報(LED、scrcpy、ローカル TTS)をまとめた参考資料。`thinklet/` を読む人、改造する人向け。
 >
-> 関連文書: [`03-client-design.md`](03-client-design.md)(`thinklet/` の設計書)、[`../thinklet/docs/06-operations.md`](../thinklet/docs/06-operations.md)(構築と運用)。
+> 関連文書: [`03-client-design.md`](03-client-design.md)(`thinklet/` の設計書)、[`../thinklet/docs/operations.md`](../thinklet/docs/operations.md)(構築と運用)。
 
 ## 1. 位置づけ
 - Actuator: 外部の MCP クライアント(Claude Code など)から THINKLET を操作する MCP サーバーアプリ
@@ -114,7 +114,7 @@ SDK のソース(`sdk-led` の sources.jar)と、THINKLET 向けのカメラ録�
 - **PCM を取り出せる**: `synthesizeToFile` で、48kHz・モノラル・16bit の WAV が出る(本アプリは `speak()` で再生するので、使わない)。
 - **速度の調整が効く**: `setSpeechRate(1.5f)` で、約 1.5 倍速になる。
 - **ネットワークを切っても動く**(Wi-Fi を無効にして確認)。
-- **サイズ**: APK は約 82MB(展開後 約 212MB。日本語辞書 103MB、英語の音声 27MB)。arm64-v8a のみ。**APK は、このモノレポに入れない**(導入手順だけを置く。`../thinklet/docs/06-operations.md`)。
+- **サイズ**: APK は約 82MB(展開後 約 212MB。日本語辞書 103MB、英語の音声 27MB)。arm64-v8a のみ。**APK は、このモノレポに入れない**(導入手順だけを置く。`../thinklet/docs/operations.md`)。
 
 **帰属表示**: Josee TTS と音声の帰属表示(OpenJTalk、HTS Engine、MeCab、NAIST 辞書、音声「Mei」(CC BY 3.0)、Flite、CMU US CLB)は、`thinklet/THIRD_PARTY_NOTICES.md` に書く。
 
